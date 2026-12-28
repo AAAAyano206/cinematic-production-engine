@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+*.npy
+shot-timeline.csv
