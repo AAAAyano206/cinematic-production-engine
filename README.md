@@ -60,3 +60,5 @@ python verify.py work/aerial high-20 --wide
 [P4.1 · 双车身份与轮组](p4-1/)
 
 [P6.1 摄影机冲击响应](p6-1/)
+
+[P7 · 单镜双车与追随摄影](p7-inversion/)
