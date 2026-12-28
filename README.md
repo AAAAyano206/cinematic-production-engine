@@ -54,3 +54,5 @@ python verify.py work/aerial high-20 --wide
 [P1 R113 · rig](r113/)
 
 [P2.4 · 平行移动相机与快门](p2-4/)
+
+[P3.2 · 转向与回正](p3-2/)
