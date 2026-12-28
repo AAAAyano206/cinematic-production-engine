@@ -58,3 +58,5 @@ python verify.py work/aerial high-20 --wide
 [P3.2 · 转向与回正](p3-2/)
 
 [P4.1 · 双车身份与轮组](p4-1/)
+
+[P6.1 摄影机冲击响应](p6-1/)
