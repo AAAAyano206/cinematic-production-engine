@@ -1,0 +1,1186 @@
+{
+  "best": {
+    "2": [
+      8.495988015827232,
+      6
+    ],
+    "3": [
+      0.30583333333333335,
+      0
+    ],
+    "6": [
+      8.34665466016272,
+      1
+    ]
+  },
+  "history": [
+    {
+      "stage": 2,
+      "step": 0,
+      "yaw": 36.25292267991097,
+      "lateral": 17.438831879668797,
+      "speed_loss": 0.4496829236415927,
+      "steer_range": 10.619999406553843,
+      "strong_reverse_s": 0.0,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 2,
+      "step": 1,
+      "yaw": 33.84546332205007,
+      "lateral": 16.692092637914115,
+      "speed_loss": 0.4539752781905939,
+      "steer_range": 10.265999014962167,
+      "strong_reverse_s": 0.0,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 2,
+      "step": 2,
+      "yaw": 31.507578973523536,
+      "lateral": 15.912232213342124,
+      "speed_loss": 0.4591637084129232,
+      "steer_range": 9.911998402164993,
+      "strong_reverse_s": 0.0,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 2,
+      "step": 3,
+      "yaw": 29.242807736677523,
+      "lateral": 15.105446106375608,
+      "speed_loss": 0.4652472975301727,
+      "steer_range": 9.557997343492792,
+      "strong_reverse_s": 0.0,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 2,
+      "step": 4,
+      "yaw": 27.05441974642175,
+      "lateral": 14.27802375585861,
+      "speed_loss": 0.4732420937748394,
+      "steer_range": 9.203995579569796,
+      "strong_reverse_s": 0.0,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 2,
+      "step": 5,
+      "yaw": 24.945510968168616,
+      "lateral": 13.436270286985767,
+      "speed_loss": 0.48485612202538064,
+      "steer_range": 8.849992811032505,
+      "strong_reverse_s": 0.0,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 2,
+      "step": 6,
+      "yaw": 22.918171953554193,
+      "lateral": 12.5860604374906,
+      "speed_loss": 0.5005484295542004,
+      "steer_range": 8.495988015827232,
+      "strong_reverse_s": 0.0,
+      "validated": {
+        "metrics": {
+          "speed_start_kmh": 34.2,
+          "speed_min_kmh": 34.2,
+          "speed_max_kmh": 41.104369516484425,
+          "speed_end_kmh": 41.104369516484425,
+          "yaw_peak_abs_deg": 22.918171953554193,
+          "yaw_end_deg": 22.918171953554193,
+          "y_peak_abs_m": 12.5860604374906,
+          "beta_peak_deg": 1.6029062925901272,
+          "beta_peak_s": 0.765,
+          "beta_end_deg": -1.6319366334090528e-12,
+          "yaw_rate_peak_abs_deg_s": 31.37853341285803,
+          "steer_min_deg": 0.0,
+          "steer_max_deg": 8.495988015827232,
+          "ax_min_ms2": -0.1219725806451613,
+          "ax_max_ms2": 0.5322875166766066,
+          "ay_peak_abs_ms2": 5.323988474990486,
+          "tire_utilization_max": 0.7551136380447264,
+          "front_slip_peak_abs": 0.0005197111112960038,
+          "rear_slip_peak_abs": 0.00868583509536265,
+          "load_min_n": 2211.6439858778717,
+          "load_max_n": 5458.035865537957,
+          "pitch_min_deg": -0.0015575773717990623,
+          "pitch_max_deg": 0.10482482420149092,
+          "roll_peak_abs_deg": 1.6551119130874148,
+          "heave_min_m": -0.0027523508910649256,
+          "heave_max_m": -0.00041284574468085106,
+          "distance_x_m": 39.24753765169884,
+          "y_end_m": 12.5860604374906,
+          "speed_min_s": 0.0,
+          "speed_max_s": 4.0,
+          "countersteer_peak_s": null,
+          "ax_min_s": 0.0,
+          "ax_max_s": 1.3858333333333335,
+          "steer_rate_peak_abs_deg_s": 38.438355268389586,
+          "rear_slip_min": 0.0,
+          "rear_slip_max": 0.00868583509536265,
+          "wheel_phase_end_rad": {
+            "fl": 125.34071149479112,
+            "fr": 127.41742209604398,
+            "rl": 126.1874468555777,
+            "rr": 128.27488344770907
+          }
+        },
+        "validation": {
+          "csv_finite_4801x19": true,
+          "inclusive_1200_hz": true,
+          "initial_origin_and_wheel_phases": true,
+          "forward_and_each_wheel_strictly_increasing": true,
+          "positive_load_and_tire_envelope": true,
+          "bounded_longitudinal_slip": true,
+          "suspension_envelope_and_steer_rate": true,
+          "world_velocity_max_error_ms": true,
+          "yaw_rate_max_error_rad_s": true,
+          "body_acceleration_max_error_ms2": true,
+          "wheel_phase_slip_max_error": true,
+          "vertical_force_balance_max_error_n": true,
+          "half_step_position_max_error_m": true,
+          "half_step_yaw_max_error_deg": true,
+          "half_step_wheel_phase_max_error_rad": true,
+          "heading_and_lateral_bounds": true,
+          "left_turn_unwind_and_outer_wheel_lead": true
+        },
+        "residuals": {
+          "world_velocity_max_error_ms": 0.0001009459668495083,
+          "yaw_rate_max_error_rad_s": 1.6280047726688514e-08,
+          "body_acceleration_max_error_ms2": 0.051106831232755875,
+          "wheel_phase_slip_max_error": 0.0005427688104556095,
+          "vertical_force_balance_max_error_n": 3.865352482534945e-12,
+          "half_step_position_max_error_m": 9.917091237099385e-07,
+          "half_step_yaw_max_error_deg": 7.5841221546612655e-06,
+          "half_step_wheel_phase_max_error_rad": 4.601745528437506e-06
+        }
+      },
+      "controls": {
+        "label": "medium_speed_left_and_unwind",
+        "initial_speed": 9.5,
+        "controls": [
+          [
+            0.0,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.3792,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.6952,
+            8.496,
+            0.11,
+            0,
+            0
+          ],
+          [
+            1.0665000000000002,
+            8.496,
+            0.11,
+            0,
+            0
+          ],
+          [
+            1.4773,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            4,
+            0.0,
+            0.11,
+            0,
+            0
+          ]
+        ],
+        "recovery": [
+          4.0,
+          4.1
+        ],
+        "exit_heading_deg": 0.0
+      }
+    },
+    {
+      "stage": 2,
+      "step": 7,
+      "yaw": 20.974000832121998,
+      "lateral": 11.73297423716468,
+      "speed_loss": 0.5187922819769124,
+      "steer_range": 8.141980054637088,
+      "strong_reverse_s": 0.0,
+      "validated": {
+        "metrics": {
+          "speed_start_kmh": 34.2,
+          "speed_min_kmh": 34.2,
+          "speed_max_kmh": 41.17228174800029,
+          "speed_end_kmh": 41.17228174800029,
+          "yaw_peak_abs_deg": 20.974000832121998,
+          "yaw_end_deg": 20.974000832121998,
+          "y_peak_abs_m": 11.73297423716468,
+          "beta_peak_deg": 1.555637785714455,
+          "beta_peak_s": 0.7375,
+          "beta_end_deg": -8.171803373809691e-13,
+          "yaw_rate_peak_abs_deg_s": 30.036629202724477,
+          "steer_min_deg": 0.0,
+          "steer_max_deg": 8.141980054637088,
+          "ax_min_ms2": -0.1219725806451613,
+          "ax_max_ms2": 0.5330433930544299,
+          "ay_peak_abs_ms2": 5.087450831631087,
+          "tire_utilization_max": 0.7325139533456886,
+          "front_slip_peak_abs": 0.0005171938503198563,
+          "rear_slip_peak_abs": 0.008490520238527565,
+          "load_min_n": 2258.5195213167444,
+          "load_max_n": 5409.052027741461,
+          "pitch_min_deg": -0.0015575773717990623,
+          "pitch_max_deg": 0.10481532414090877,
+          "roll_peak_abs_deg": 1.5801049994055676,
+          "heave_min_m": -0.002546512309722114,
+          "heave_max_m": -0.00041284574468085106,
+          "distance_x_m": 39.65777530099871,
+          "y_end_m": 11.73297423716468,
+          "speed_min_s": 0.0,
+          "speed_max_s": 4.0,
+          "countersteer_peak_s": null,
+          "ax_min_s": 0.0,
+          "ax_max_s": 1.3225,
+          "steer_rate_peak_abs_deg_s": 38.38221261285854,
+          "rear_slip_min": 0.0,
+          "rear_slip_max": 0.008490520238527565,
+          "wheel_phase_end_rad": {
+            "fl": 125.58250999403873,
+            "fr": 127.48358143075602,
+            "rl": 126.43865961681978,
+            "rr": 128.35039197187604
+          }
+        },
+        "validation": {
+          "csv_finite_4801x19": true,
+          "inclusive_1200_hz": true,
+          "initial_origin_and_wheel_phases": true,
+          "forward_and_each_wheel_strictly_increasing": true,
+          "positive_load_and_tire_envelope": true,
+          "bounded_longitudinal_slip": true,
+          "suspension_envelope_and_steer_rate": true,
+          "world_velocity_max_error_ms": true,
+          "yaw_rate_max_error_rad_s": true,
+          "body_acceleration_max_error_ms2": true,
+          "wheel_phase_slip_max_error": true,
+          "vertical_force_balance_max_error_n": true,
+          "half_step_position_max_error_m": true,
+          "half_step_yaw_max_error_deg": true,
+          "half_step_wheel_phase_max_error_rad": true,
+          "heading_and_lateral_bounds": true,
+          "left_turn_unwind_and_outer_wheel_lead": true
+        },
+        "residuals": {
+          "world_velocity_max_error_ms": 0.0001009459668495083,
+          "yaw_rate_max_error_rad_s": 1.6945269108465527e-08,
+          "body_acceleration_max_error_ms2": 0.051106831232755875,
+          "wheel_phase_slip_max_error": 0.0005427688104556095,
+          "vertical_force_balance_max_error_n": 3.907985046680551e-12,
+          "half_step_position_max_error_m": 9.677274483976817e-07,
+          "half_step_yaw_max_error_deg": 7.5689738819771485e-06,
+          "half_step_wheel_phase_max_error_rad": 4.601745528437506e-06
+        }
+      },
+      "controls": {
+        "label": "medium_speed_left_and_unwind",
+        "initial_speed": 9.5,
+        "controls": [
+          [
+            0.0,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.3624,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.6644,
+            8.142000000000001,
+            0.11,
+            0,
+            0
+          ],
+          [
+            1.01925,
+            8.142000000000001,
+            0.11,
+            0,
+            0
+          ],
+          [
+            1.41185,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            4,
+            0.0,
+            0.11,
+            0,
+            0
+          ]
+        ],
+        "recovery": [
+          4.0,
+          4.1
+        ],
+        "exit_heading_deg": 0.0
+      }
+    },
+    {
+      "stage": 2,
+      "step": 8,
+      "yaw": 19.114231177554267,
+      "lateral": 10.882290587421565,
+      "speed_loss": 0.5370420443532957,
+      "steer_range": 7.787967359228,
+      "strong_reverse_s": 0.0,
+      "validated": {
+        "metrics": {
+          "speed_start_kmh": 34.2,
+          "speed_min_kmh": 34.2,
+          "speed_max_kmh": 41.23319429152848,
+          "speed_end_kmh": 41.23319429152848,
+          "yaw_peak_abs_deg": 19.114231177554267,
+          "yaw_end_deg": 19.114231177554267,
+          "y_peak_abs_m": 10.882290587421565,
+          "beta_peak_deg": 1.5059474362770622,
+          "beta_peak_s": 0.7091666666666667,
+          "beta_end_deg": -4.064151797596487e-13,
+          "yaw_rate_peak_abs_deg_s": 28.687689168747113,
+          "steer_min_deg": 0.0,
+          "steer_max_deg": 7.787967359228,
+          "ax_min_ms2": -0.1219725806451613,
+          "ax_max_ms2": 0.533761454638541,
+          "ay_peak_abs_ms2": 4.848394657351303,
+          "tire_utilization_max": 0.7093946412277166,
+          "front_slip_peak_abs": 0.0005141163994448151,
+          "rear_slip_peak_abs": 0.008318732980187543,
+          "load_min_n": 2306.100163253742,
+          "load_max_n": 5359.3345930835985,
+          "pitch_min_deg": -0.0015575773717990623,
+          "pitch_max_deg": 0.1047856980230946,
+          "roll_peak_abs_deg": 1.5041492527108098,
+          "heave_min_m": -0.0023481523427788175,
+          "heave_max_m": -0.00041284574468085106,
+          "distance_x_m": 40.027422352762116,
+          "y_end_m": 10.882290587421565,
+          "speed_min_s": 0.0,
+          "speed_max_s": 4.0,
+          "countersteer_peak_s": null,
+          "ax_min_s": 0.0,
+          "ax_max_s": 1.2591666666666668,
+          "steer_rate_peak_abs_deg_s": 38.315126041052046,
+          "rear_slip_min": 0.0,
+          "rear_slip_max": 0.008318732980187543,
+          "wheel_phase_end_rad": {
+            "fl": 125.80712635598911,
+            "fr": 127.54011333698877,
+            "rl": 126.67243248457187,
+            "rr": 128.41578261142163
+          }
+        },
+        "validation": {
+          "csv_finite_4801x19": true,
+          "inclusive_1200_hz": true,
+          "initial_origin_and_wheel_phases": true,
+          "forward_and_each_wheel_strictly_increasing": true,
+          "positive_load_and_tire_envelope": true,
+          "bounded_longitudinal_slip": true,
+          "suspension_envelope_and_steer_rate": true,
+          "world_velocity_max_error_ms": true,
+          "yaw_rate_max_error_rad_s": true,
+          "body_acceleration_max_error_ms2": true,
+          "wheel_phase_slip_max_error": true,
+          "vertical_force_balance_max_error_n": true,
+          "half_step_position_max_error_m": true,
+          "half_step_yaw_max_error_deg": true,
+          "half_step_wheel_phase_max_error_rad": true,
+          "heading_and_lateral_bounds": true,
+          "left_turn_unwind_and_outer_wheel_lead": true
+        },
+        "residuals": {
+          "world_velocity_max_error_ms": 0.0001009459668495083,
+          "yaw_rate_max_error_rad_s": 1.7671215725954814e-08,
+          "body_acceleration_max_error_ms2": 0.051106831232755875,
+          "wheel_phase_slip_max_error": 0.0005427688104556095,
+          "vertical_force_balance_max_error_n": 4.746425474877469e-12,
+          "half_step_position_max_error_m": 9.24340591623718e-07,
+          "half_step_yaw_max_error_deg": 7.633376375087492e-06,
+          "half_step_wheel_phase_max_error_rad": 4.601745528437506e-06
+        }
+      },
+      "controls": {
+        "label": "medium_speed_left_and_unwind",
+        "initial_speed": 9.5,
+        "controls": [
+          [
+            0.0,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.34559999999999996,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.6335999999999999,
+            7.788000000000001,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.972,
+            7.788000000000001,
+            0.11,
+            0,
+            0
+          ],
+          [
+            1.3464,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            4,
+            0.0,
+            0.11,
+            0,
+            0
+          ]
+        ],
+        "recovery": [
+          4.0,
+          4.1
+        ],
+        "exit_heading_deg": 0.0
+      }
+    },
+    {
+      "stage": 2,
+      "step": 9,
+      "yaw": 17.339824765402312,
+      "lateral": 10.038992487145292,
+      "speed_loss": 0.5533039232187011,
+      "steer_range": 7.433945475634105,
+      "strong_reverse_s": 0.0,
+      "validated": {
+        "metrics": {
+          "speed_start_kmh": 34.2,
+          "speed_min_kmh": 34.2,
+          "speed_max_kmh": 41.28765749213066,
+          "speed_end_kmh": 41.28765749213066,
+          "yaw_peak_abs_deg": 17.339824765402312,
+          "yaw_end_deg": 17.339824765402312,
+          "y_peak_abs_m": 10.038992487145292,
+          "beta_peak_deg": 1.4539429519720535,
+          "beta_peak_s": 0.6816666666666668,
+          "beta_end_deg": -2.0089583677130737e-13,
+          "yaw_rate_peak_abs_deg_s": 27.333265270142313,
+          "steer_min_deg": 0.0,
+          "steer_max_deg": 7.433945475634105,
+          "ax_min_ms2": -0.1219725806451613,
+          "ax_max_ms2": 0.5344255346676717,
+          "ay_peak_abs_ms2": 4.607231561146562,
+          "tire_utilization_max": 0.6858017612308502,
+          "front_slip_peak_abs": 0.0005104245434114873,
+          "rear_slip_peak_abs": 0.008167756918393396,
+          "load_min_n": 2354.30303881509,
+          "load_max_n": 5308.970076498903,
+          "pitch_min_deg": -0.0015575773717990623,
+          "pitch_max_deg": 0.10471958992290817,
+          "roll_peak_abs_deg": 1.4273127291992547,
+          "heave_min_m": -0.0021579672873806993,
+          "heave_max_m": -0.00041284574468085106,
+          "distance_x_m": 40.35790309669993,
+          "y_end_m": 10.038992487145292,
+          "speed_min_s": 0.0,
+          "speed_max_s": 4.0,
+          "countersteer_peak_s": null,
+          "ax_min_s": 0.0,
+          "ax_max_s": 1.1966666666666668,
+          "steer_rate_peak_abs_deg_s": 38.23514273861854,
+          "rear_slip_min": 0.0,
+          "rear_slip_max": 0.008167756918393396,
+          "wheel_phase_end_rad": {
+            "fl": 126.01525986286782,
+            "fr": 127.58780688042575,
+            "rl": 126.88935341470837,
+            "rr": 128.47179120545405
+          }
+        },
+        "validation": {
+          "csv_finite_4801x19": true,
+          "inclusive_1200_hz": true,
+          "initial_origin_and_wheel_phases": true,
+          "forward_and_each_wheel_strictly_increasing": true,
+          "positive_load_and_tire_envelope": true,
+          "bounded_longitudinal_slip": true,
+          "suspension_envelope_and_steer_rate": true,
+          "world_velocity_max_error_ms": true,
+          "yaw_rate_max_error_rad_s": true,
+          "body_acceleration_max_error_ms2": true,
+          "wheel_phase_slip_max_error": true,
+          "vertical_force_balance_max_error_n": true,
+          "half_step_position_max_error_m": true,
+          "half_step_yaw_max_error_deg": true,
+          "half_step_wheel_phase_max_error_rad": true,
+          "heading_and_lateral_bounds": true,
+          "left_turn_unwind_and_outer_wheel_lead": true
+        },
+        "residuals": {
+          "world_velocity_max_error_ms": 0.0001009459668495083,
+          "yaw_rate_max_error_rad_s": 1.8461343677844862e-08,
+          "body_acceleration_max_error_ms2": 0.051106831232755875,
+          "wheel_phase_slip_max_error": 0.0005427688104556095,
+          "vertical_force_balance_max_error_n": 4.106937012693379e-12,
+          "half_step_position_max_error_m": 8.69254197510827e-07,
+          "half_step_yaw_max_error_deg": 7.726479402281599e-06,
+          "half_step_wheel_phase_max_error_rad": 4.601745528437506e-06
+        }
+      },
+      "controls": {
+        "label": "medium_speed_left_and_unwind",
+        "initial_speed": 9.5,
+        "controls": [
+          [
+            0.0,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.3288,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.6028,
+            7.434,
+            0.11,
+            0,
+            0
+          ],
+          [
+            0.92475,
+            7.434,
+            0.11,
+            0,
+            0
+          ],
+          [
+            1.28095,
+            0.0,
+            0.11,
+            0,
+            0
+          ],
+          [
+            4,
+            0.0,
+            0.11,
+            0,
+            0
+          ]
+        ],
+        "recovery": [
+          4.0,
+          4.1
+        ],
+        "exit_heading_deg": 0.0
+      }
+    },
+    {
+      "stage": 3,
+      "step": 0,
+      "yaw": 22.044265880165415,
+      "lateral": 8.313845687613144,
+      "speed_loss": 3.2010646307710005,
+      "steer_range": 32.34050178338728,
+      "strong_reverse_s": 0.30583333333333335,
+      "validated": {
+        "metrics": {
+          "speed_start_kmh": 82.8,
+          "speed_min_kmh": 72.36838216214025,
+          "speed_max_kmh": 85.62289793700154,
+          "speed_end_kmh": 85.62289793700154,
+          "yaw_peak_abs_deg": 22.044265880165415,
+          "yaw_end_deg": 4.5182381859175385,
+          "y_peak_abs_m": 8.313845687613144,
+          "beta_peak_deg": -18.536025179812224,
+          "beta_peak_s": 1.3391666666666668,
+          "beta_end_deg": 0.2781782426130419,
+          "yaw_rate_peak_abs_deg_s": 66.54448036194948,
+          "steer_min_deg": -26.042823522047456,
+          "steer_max_deg": 6.297678261339827,
+          "ax_min_ms2": -5.551570803267471,
+          "ax_max_ms2": 1.850247604315005,
+          "ay_peak_abs_ms2": 9.308874838087743,
+          "tire_utilization_max": 0.9390078015293883,
+          "front_slip_peak_abs": 0.007439665371542111,
+          "rear_slip_peak_abs": 0.3963833976283363,
+          "load_min_n": 1360.7220646890803,
+          "load_max_n": 6403.748315357086,
+          "pitch_min_deg": -0.9702986943014138,
+          "pitch_max_deg": 0.3606028834534703,
+          "roll_peak_abs_deg": 2.400484980311706,
+          "heave_min_m": -0.008215211564700722,
+          "heave_max_m": -0.002028255050449118,
+          "distance_x_m": 87.08405266243375,
+          "y_end_m": 8.313845687613144,
+          "speed_min_s": 1.5291666666666668,
+          "speed_max_s": 4.0,
+          "countersteer_peak_s": 1.32,
+          "ax_min_s": 0.7516666666666667,
+          "ax_max_s": 3.9708333333333337,
+          "steer_rate_peak_abs_deg_s": 145.00000000000082,
+          "rear_slip_min": -0.3963833976283363,
+          "rear_slip_max": 0.05187005703456044,
+          "wheel_phase_end_rad": {
+            "fl": 265.1521241871177,
+            "fr": 265.43680904694753,
+            "rl": 255.6088339032176,
+            "rr": 255.27596301782478
+          }
+        },
+        "validation": {
+          "csv_finite_4801x19": true,
+          "inclusive_1200_hz": true,
+          "initial_origin_and_wheel_phases": true,
+          "forward_and_each_wheel_strictly_increasing": true,
+          "positive_load_and_tire_envelope": true,
+          "bounded_longitudinal_slip": true,
+          "suspension_envelope_and_steer_rate": true,
+          "world_velocity_max_error_ms": true,
+          "yaw_rate_max_error_rad_s": true,
+          "body_acceleration_max_error_ms2": true,
+          "wheel_phase_slip_max_error": true,
+          "vertical_force_balance_max_error_n": true,
+          "half_step_position_max_error_m": true,
+          "half_step_yaw_max_error_deg": true,
+          "half_step_wheel_phase_max_error_rad": true,
+          "heading_and_lateral_bounds": true,
+          "controlled_oversteer_and_countersteer": true
+        },
+        "residuals": {
+          "world_velocity_max_error_ms": 4.8910741551111414e-05,
+          "yaw_rate_max_error_rad_s": 2.2863982035437047e-07,
+          "body_acceleration_max_error_ms2": 0.010224840840247024,
+          "wheel_phase_slip_max_error": 0.00010817272039562538,
+          "vertical_force_balance_max_error_n": 3.922195901395753e-12,
+          "half_step_position_max_error_m": 0.0002847509145436078,
+          "half_step_yaw_max_error_deg": 0.0011519009888720433,
+          "half_step_wheel_phase_max_error_rad": 0.00044455967423573384
+        }
+      },
+      "controls": {
+        "label": "oversteer_countersteer_recovery",
+        "initial_speed": 23.0,
+        "controls": [
+          [
+            0,
+            0,
+            0.12,
+            0,
+            0
+          ],
+          [
+            0.64,
+            0,
+            0.12,
+            0,
+            0
+          ],
+          [
+            0.85,
+            6.3,
+            0,
+            0,
+            0.85
+          ],
+          [
+            1.23,
+            6.3,
+            0,
+            0,
+            1
+          ],
+          [
+            1.335,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.54,
+            0,
+            0.25,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0.36,
+            0,
+            0
+          ]
+        ],
+        "recovery": [
+          1.05,
+          1.12
+        ],
+        "exit_heading_deg": 0.0
+      }
+    },
+    {
+      "stage": 3,
+      "step": 1,
+      "yaw": 23.405708167189214,
+      "lateral": 8.789345841001042,
+      "speed_loss": 3.2308811266712354,
+      "steer_range": 32.64012105837699,
+      "strong_reverse_s": 0.32416666666666666,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 3,
+      "step": 2,
+      "yaw": 24.818388839305296,
+      "lateral": 9.283603525987036,
+      "speed_loss": 3.2644325369071794,
+      "steer_range": 32.84756956422368,
+      "strong_reverse_s": 0.3441666666666667,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 3,
+      "step": 3,
+      "yaw": 26.293641910612703,
+      "lateral": 9.802571006205794,
+      "speed_loss": 3.3032584421784925,
+      "steer_range": 32.995270399253755,
+      "strong_reverse_s": 0.3675,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 3,
+      "step": 4,
+      "yaw": 27.841188711399376,
+      "lateral": 10.354212650102976,
+      "speed_loss": 3.3485068875694957,
+      "steer_range": 33.09551409996805,
+      "strong_reverse_s": 0.39166666666666666,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 6,
+      "step": 0,
+      "yaw": 20.23991193751484,
+      "lateral": 7.507900652502405,
+      "speed_loss": 7.9572829156077205,
+      "steer_range": 31.720516084400387,
+      "strong_reverse_s": 0.3441666666666667,
+      "validated": {
+        "metrics": {
+          "speed_start_kmh": 86.4,
+          "speed_min_kmh": 70.71738788874296,
+          "speed_max_kmh": 101.48488951185941,
+          "speed_end_kmh": 101.48488951185941,
+          "yaw_peak_abs_deg": 20.23991193751484,
+          "yaw_end_deg": 4.860084824585995,
+          "y_peak_abs_m": 7.507900652502405,
+          "beta_peak_deg": -17.414046285218866,
+          "beta_peak_s": 1.6983333333333335,
+          "beta_end_deg": 0.46914625107346597,
+          "yaw_rate_peak_abs_deg_s": 49.46726955988575,
+          "steer_min_deg": -25.121557955669537,
+          "steer_max_deg": 6.59895812873085,
+          "ax_min_ms2": -10.474725906759252,
+          "ax_max_ms2": 5.54479143421318,
+          "ay_peak_abs_ms2": 9.07067722385225,
+          "tire_utilization_max": 0.9390078080694982,
+          "front_slip_peak_abs": 0.12353014699799214,
+          "rear_slip_peak_abs": 0.3976742088874693,
+          "load_min_n": 1494.8855127031552,
+          "load_max_n": 6263.7379562809465,
+          "pitch_min_deg": -1.9850483844755031,
+          "pitch_max_deg": 1.107212981073841,
+          "roll_peak_abs_deg": 2.359853690285703,
+          "heave_min_m": -0.007796407254928939,
+          "heave_max_m": -0.002119833937958648,
+          "distance_x_m": 94.29493921188497,
+          "y_end_m": 7.507900652502405,
+          "speed_min_s": 1.955,
+          "speed_max_s": 4.0,
+          "countersteer_peak_s": 1.6441666666666668,
+          "ax_min_s": 0.9391666666666667,
+          "ax_max_s": 0.35083333333333333,
+          "steer_rate_peak_abs_deg_s": 145.00000000000034,
+          "rear_slip_min": -0.3976742088874693,
+          "rear_slip_max": 0.09507250080888421,
+          "wheel_phase_end_rad": {
+            "fl": 280.09607706925755,
+            "fr": 280.46903926107154,
+            "rl": 282.82159676095756,
+            "rr": 283.52651721341624
+          }
+        },
+        "validation": {
+          "csv_finite_4801x19": true,
+          "inclusive_1200_hz": true,
+          "initial_origin_and_wheel_phases": true,
+          "forward_and_each_wheel_strictly_increasing": true,
+          "positive_load_and_tire_envelope": true,
+          "bounded_longitudinal_slip": true,
+          "suspension_envelope_and_steer_rate": true,
+          "world_velocity_max_error_ms": true,
+          "yaw_rate_max_error_rad_s": true,
+          "body_acceleration_max_error_ms2": true,
+          "wheel_phase_slip_max_error": true,
+          "vertical_force_balance_max_error_n": true,
+          "half_step_position_max_error_m": true,
+          "half_step_yaw_max_error_deg": true,
+          "half_step_wheel_phase_max_error_rad": true,
+          "acceleration_then_hard_brake": true,
+          "weight_transfer_and_pitch_direction": true,
+          "heading_and_lateral_bounds": true,
+          "controlled_oversteer_and_countersteer": true,
+          "brake_then_drift_then_reaccelerate": true
+        },
+        "residuals": {
+          "world_velocity_max_error_ms": 0.00010492352582147646,
+          "yaw_rate_max_error_rad_s": 9.741116435701969e-08,
+          "body_acceleration_max_error_ms2": 0.02114268559258381,
+          "wheel_phase_slip_max_error": 0.00022306215893438028,
+          "vertical_force_balance_max_error_n": 4.092726157978177e-12,
+          "half_step_position_max_error_m": 8.000341964020663e-06,
+          "half_step_yaw_max_error_deg": 3.057042683121439e-05,
+          "half_step_wheel_phase_max_error_rad": 2.6963897198584164e-05
+        }
+      },
+      "controls": {
+        "label": "accelerate_brake_drift_recover",
+        "initial_speed": 24.0,
+        "controls": [
+          [
+            0,
+            0,
+            0.27,
+            0,
+            0
+          ],
+          [
+            0.3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0.73,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0.94,
+            2.88,
+            0,
+            0.94,
+            0
+          ],
+          [
+            1.19,
+            6.6,
+            0,
+            0.94,
+            0.6
+          ],
+          [
+            1.7,
+            6.6,
+            0,
+            0.08,
+            1
+          ],
+          [
+            1.805,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.06,
+            0,
+            0.3,
+            0,
+            0
+          ],
+          [
+            2.66,
+            0,
+            0.9,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0.9,
+            0,
+            0
+          ]
+        ],
+        "recovery": [
+          1.39,
+          1.46
+        ],
+        "exit_heading_deg": 0.0
+      }
+    },
+    {
+      "stage": 6,
+      "step": 1,
+      "yaw": 22.58760810084571,
+      "lateral": 8.205410740606117,
+      "speed_loss": 8.34665466016272,
+      "steer_range": 32.79897017737102,
+      "strong_reverse_s": 0.37083333333333335,
+      "validated": {
+        "metrics": {
+          "speed_start_kmh": 86.4,
+          "speed_min_kmh": 68.53138872798849,
+          "speed_max_kmh": 99.40668828790645,
+          "speed_end_kmh": 99.40668828790645,
+          "yaw_peak_abs_deg": 22.58760810084571,
+          "yaw_end_deg": 5.453820765336428,
+          "y_peak_abs_m": 8.205410740606117,
+          "beta_peak_deg": -19.203878766964106,
+          "beta_peak_s": 1.7108333333333334,
+          "beta_end_deg": 0.5208546930893668,
+          "yaw_rate_peak_abs_deg_s": 51.7831914205018,
+          "steer_min_deg": -26.199775395909583,
+          "steer_max_deg": 6.599194781461436,
+          "ax_min_ms2": -10.470223612527523,
+          "ax_max_ms2": 5.54479143421318,
+          "ay_peak_abs_ms2": 9.208562779634795,
+          "tire_utilization_max": 0.9390077801766255,
+          "front_slip_peak_abs": 0.12445197085410148,
+          "rear_slip_peak_abs": 0.397812101868791,
+          "load_min_n": 1419.0648438153735,
+          "load_max_n": 6336.285741415326,
+          "pitch_min_deg": -2.0004500032411383,
+          "pitch_max_deg": 1.107212981073841,
+          "roll_peak_abs_deg": 2.4430446739723943,
+          "heave_min_m": -0.007988303242224775,
+          "heave_max_m": -0.002066081739271213,
+          "distance_x_m": 92.22044282631362,
+          "y_end_m": 8.205410740606117,
+          "speed_min_s": 1.9666666666666668,
+          "speed_max_s": 4.0,
+          "countersteer_peak_s": 1.6691666666666667,
+          "ax_min_s": 0.8975000000000001,
+          "ax_max_s": 0.35083333333333333,
+          "steer_rate_peak_abs_deg_s": 145.00000000000082,
+          "rear_slip_min": -0.397812101868791,
+          "rear_slip_max": 0.09507250080888421,
+          "wheel_phase_end_rad": {
+            "fl": 273.7830909323153,
+            "fr": 274.2164858066224,
+            "rl": 276.0194722618322,
+            "rr": 276.7550905562652
+          }
+        },
+        "validation": {
+          "csv_finite_4801x19": true,
+          "inclusive_1200_hz": true,
+          "initial_origin_and_wheel_phases": true,
+          "forward_and_each_wheel_strictly_increasing": true,
+          "positive_load_and_tire_envelope": true,
+          "bounded_longitudinal_slip": true,
+          "suspension_envelope_and_steer_rate": true,
+          "world_velocity_max_error_ms": true,
+          "yaw_rate_max_error_rad_s": true,
+          "body_acceleration_max_error_ms2": true,
+          "wheel_phase_slip_max_error": true,
+          "vertical_force_balance_max_error_n": true,
+          "half_step_position_max_error_m": true,
+          "half_step_yaw_max_error_deg": true,
+          "half_step_wheel_phase_max_error_rad": true,
+          "acceleration_then_hard_brake": true,
+          "weight_transfer_and_pitch_direction": true,
+          "heading_and_lateral_bounds": true,
+          "controlled_oversteer_and_countersteer": true,
+          "brake_then_drift_then_reaccelerate": true
+        },
+        "residuals": {
+          "world_velocity_max_error_ms": 0.00010492352582147646,
+          "yaw_rate_max_error_rad_s": 8.875777102179683e-08,
+          "body_acceleration_max_error_ms2": 0.02114268559258381,
+          "wheel_phase_slip_max_error": 0.00022306215893438028,
+          "vertical_force_balance_max_error_n": 3.922195901395753e-12,
+          "half_step_position_max_error_m": 6.584195091363654e-06,
+          "half_step_yaw_max_error_deg": 3.465811017232183e-05,
+          "half_step_wheel_phase_max_error_rad": 1.79611058683804e-05
+        }
+      },
+      "controls": {
+        "label": "accelerate_brake_drift_recover",
+        "initial_speed": 24.0,
+        "controls": [
+          [
+            0,
+            0,
+            0.27,
+            0,
+            0
+          ],
+          [
+            0.3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0.688,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0.8979999999999999,
+            2.88,
+            0,
+            0.94,
+            0
+          ],
+          [
+            1.19,
+            6.6,
+            0,
+            0.94,
+            0.6
+          ],
+          [
+            1.7,
+            6.6,
+            0,
+            0.08,
+            1
+          ],
+          [
+            1.805,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.06,
+            0,
+            0.3,
+            0,
+            0
+          ],
+          [
+            2.66,
+            0,
+            0.9,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0.9,
+            0,
+            0
+          ]
+        ],
+        "recovery": [
+          1.39,
+          1.46
+        ],
+        "exit_heading_deg": 0.0
+      }
+    },
+    {
+      "stage": 6,
+      "step": 2,
+      "yaw": 24.989463299202438,
+      "lateral": 8.923184027507935,
+      "speed_loss": 8.730063146811904,
+      "steer_range": 33.25746310242114,
+      "strong_reverse_s": 0.3983333333333333,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 6,
+      "step": 3,
+      "yaw": 27.438019474381722,
+      "lateral": 9.682917583027209,
+      "speed_loss": 9.10992456689797,
+      "steer_range": 33.435570112218365,
+      "strong_reverse_s": 0.4275,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 6,
+      "step": 4,
+      "yaw": 29.92934115603611,
+      "lateral": 10.502375418070113,
+      "speed_loss": 9.488745725033983,
+      "steer_range": 33.49720049367057,
+      "strong_reverse_s": 0.45916666666666667,
+      "reject": "heading_and_lateral_bounds"
+    },
+    {
+      "stage": 6,
+      "step": 5,
+      "yaw": 32.45871812968333,
+      "lateral": 11.3741801985606,
+      "speed_loss": 9.869036698083878,
+      "steer_range": 33.517983191049716,
+      "strong_reverse_s": 0.495,
+      "reject": "heading_and_lateral_bounds"
+    }
+  ]
+}
