@@ -5,3 +5,5 @@
 Python 3.11、NumPy、OpenCV 4.11。运行 `python3 verify.py` 检查相位差、整周周期和曝光积分。复核通过，合成覆盖图标准差从 0.200 降到 0.129。未重新出片。有对应源片和 FFmpeg 时可执行 `python3 repair.py interlock.mp4 out.mp4 --report run.json --sheet panel.jpg`。脚本使用原镜头的轮心搜索窗、帧数和速度曲线，不能直接用于任意车辆。
 
 下一步用独立轮速与地面运动估计验证相位，并把曝光放回原生渲染过程。
+
+[P2.1 · 滚动相位与逐帧角度读取](p2-1/)
