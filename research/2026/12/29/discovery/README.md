@@ -33,4 +33,6 @@
 
 [下一机制的预先限制](portfolio/plan.md) · [两族新物理假设](portfolio/physics.md)
 
+[条件继承开发及提前否决](portfolio/)
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-discovery)。执行请使用主仓相对路径。
