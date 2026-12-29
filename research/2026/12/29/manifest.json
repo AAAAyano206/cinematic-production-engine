@@ -263,6 +263,12 @@
       "local": "research/2026/12/29/sensing",
       "summary": "从完整时序识别单向冲量关系，保留末段回弹反例及新题条件",
       "release": false
+    },
+    "冲量盲验封存": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+      "local": "research/2026/12/29/sensing",
+      "summary": "七系统冲量识别复核，预先锁定算法与整条曲线摘要规则",
+      "release": false
     }
   }
 }
