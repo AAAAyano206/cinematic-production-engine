@@ -1,0 +1,21 @@
+{
+  "frames": 480,
+  "seconds": 4,
+  "render_seconds": 21.49,
+  "shutter": 0.0012,
+  "light": 0.0,
+  "mist": 0.0,
+  "minimum_frame_difference": 4.337689887152778,
+  "turns_479": [
+    22.12691715267528,
+    22.126858837095043
+  ],
+  "reverse": 0,
+  "angle_p95_deg": 0.037925079015676454,
+  "angle_max_deg": 0.058114926822915636,
+  "step_error_p95": 0.04422062915590068,
+  "spoke_rms": 45.11968075648679,
+  "spoke_min_corr": 0.9705714218977299,
+  "contact_p95": 8.952380952380953,
+  "door_min_corr": 0.9968802620413274
+}

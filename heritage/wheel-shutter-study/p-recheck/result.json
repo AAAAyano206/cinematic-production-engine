@@ -1,0 +1,52 @@
+{
+  "brief": {
+    "sec": 3.269061758881435,
+    "shutter": 0.002226,
+    "steps_wrong": [
+      84,
+      83
+    ],
+    "contrast_after_3s": 15.3938197512988,
+    "sha256": "d9a3d4037fd42a4be8b603cd996512d90deb54c6864de2cd34dfdf7766652656"
+  },
+  "half": {
+    "sec": 3.365607501938939,
+    "shutter": 0.0083,
+    "steps_wrong": [
+      80,
+      82
+    ],
+    "contrast_after_3s": 12.298384789247745,
+    "sha256": "620c773dff7ea3f3c0ddb2d1fff3c9350aebfddab4583889bac1094fa89d6710"
+  },
+  "stamp": {
+    "sec": 3.417383238906041,
+    "shutter": 0.0083,
+    "steps_wrong": [
+      84,
+      84
+    ],
+    "contrast_after_3s": 12.364310685762742,
+    "sha256": "a104f2b3ca9abd1f5bb689088fc0e317e4b5aaf89029905491ac0f12595824dd"
+  },
+  "wide": {
+    "sec": 3.160903076874092,
+    "shutter": 0.0166,
+    "steps_wrong": [
+      79,
+      82
+    ],
+    "contrast_after_3s": 7.750846909376134,
+    "sha256": "c1add94bd9c6777bf9197c0a43ad8854ad05fea98a4ff40d05b3987a042a2b15"
+  },
+  "spin": {
+    "sec": 3.228673896053806,
+    "shutter": 0.0166,
+    "steps_wrong": [
+      76,
+      81
+    ],
+    "contrast_after_3s": 7.826518772417457,
+    "sha256": "832dbd929543e0ee5bfe9b373cb2a49dd41e87e3b6440095f6061620d7cd85df"
+  }
+}
