@@ -344,6 +344,12 @@
         "local": "research/2026/12/29/events",
         "summary": "换用冻结首代共同起点与事件信用重写，开发通过8、2、0格，锁定第二组诊断",
         "release": false
+      },
+      "第二组预测": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+        "local": "research/2026/12/29/events",
+        "summary": "锁定含内部状态的新系统预测与方法改写，未解查询真值",
+        "release": false
       }
     }
   }
