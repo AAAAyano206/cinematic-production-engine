@@ -43,4 +43,8 @@
 
 复跑使用主仓，Python 3、NumPy、支持 C++17 的编译器，单线程。在新副本先运行 `python3 code/trial.py replay`，工作目录为本研究目录。完整重算应在空的结果目录中按原预测的 seeds 每行一枚传入 `python3 code/trial.py predict`，再运行 `python3 validation/export.py`。旧记录不得覆盖。各平台浮点或编译器差异可导致字节锁失败。
 
+## 第七轮　换掉固定形状的提案
+
+[新协议](extension/plan.md)将残差投影到一维响应和调制量上，按剩余误差决定曲线何处增加折点，并在下一轮组合这些操作。反力只在加载样本拟合，加速度一同回归独立载荷及反力系数。更严格的内层回退逐个检查峰值、卸载、分离、回弹、再接触、冲量和错误计数。[初次开发](extension/results/pilot.json)在两个止挡批次的起点分别有 128/128 条触达限幅，触发停止。未开启第二组盲题。回查第一组的[独立核验](review/independent.md)和[表达式审计](review/causal.md)，两批磁捕获的第三代实际就是第二代，不能当作新进展。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events)。执行请使用主仓相对路径。
