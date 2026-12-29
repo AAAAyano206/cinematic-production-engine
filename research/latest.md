@@ -7,3 +7,5 @@
 [四秒摄影纠偏 · Cosmos](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　四秒与五倍慢放按原视频包逐一核对。七组单片、两组四屏均保留正慢放，媒体核验通过与视觉验收分开。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/cosmos.json)。P1 退回，跨模板待验证。
 
 [四秒摄影纠偏 · H3](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　公开同步切换与固定源时刻审片页面。H3 原输出 107 帧，保留全部静音输出，另交前 96 帧及逐包五倍慢放。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/h3.json)。P1 退回，跨模板待验证。
+
+[四秒摄影纠偏 · Timing](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　两组时长控制与原始返回包分别追溯，所有窗口取前四秒。持续滑行可留在片尾，不把补齐参考时长当作生成帧率提升。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/timing.json)。P1 退回，跨模板待验证。

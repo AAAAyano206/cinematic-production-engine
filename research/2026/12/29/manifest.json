@@ -37,5 +37,12 @@
     "limitation": "H3 原输出 107 帧，保留全部静音输出，另交前 96 帧及逐包五倍慢放。",
     "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/h3.json",
     "release": false
+  },
+  "reframe_timing": {
+    "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe",
+    "experiment": "两组时长控制与原始返回包分别追溯，所有窗口取前四秒",
+    "limitation": "持续滑行可留在片尾，不把补齐参考时长当作生成帧率提升。",
+    "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/timing.json",
+    "release": false
   }
 }
