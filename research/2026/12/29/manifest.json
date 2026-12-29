@@ -159,6 +159,12 @@
       "local": "research/2026/12/29/discovery",
       "summary": "同亲代否决与基于反事实收益的重组已实跑。碰撞均值下降伴随顶框和极端误差退步，保留旧方法。",
       "release": false
+    },
+    "逐格否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-discovery",
+      "local": "research/2026/12/29/discovery",
+      "summary": "19 臂独立盲测 0/16。改进筛选后共同起步 64/64，后两轮仅 36/64、22/64。保留亲代，第二套题保持封存。L4 未通过。",
+      "release": false
     }
   }
 }
