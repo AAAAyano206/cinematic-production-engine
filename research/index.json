@@ -252,6 +252,12 @@
         "local": "research/2026/12/29/sensing",
         "summary": "学习节点观测方程并直接预测轨迹，压溃盒产生大误差，保留失败",
         "release": false
+      },
+      "峰值对齐": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+        "local": "research/2026/12/29/sensing",
+        "summary": "对齐支持峰值仍在卸载后错误加速，保留两个最坏反例",
+        "release": false
       }
     }
   }
