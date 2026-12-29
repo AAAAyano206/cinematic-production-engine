@@ -295,6 +295,12 @@
       "local": "research/2026/12/29/events",
       "summary": "预登记全新系统事件盲测，旧七族末轮预测和冲量回归重放一致",
       "release": false
+    },
+    "开发反例": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+      "local": "research/2026/12/29/events",
+      "summary": "开环求解复现逐段保护锁死反例，保留首次开发程序和对照",
+      "release": false
     }
   }
 }
