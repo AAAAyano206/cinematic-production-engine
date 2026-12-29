@@ -174,6 +174,12 @@
         "local": "research/2026/12/29/sensing",
         "summary": "接入六类接触观测，三种开发台架复核峰值，预登记两批独立留出",
         "release": false
+      },
+      "方法": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+        "local": "research/2026/12/29/sensing",
+        "summary": "研究程序两轮未通过，发现观测空读，登记双通道反事实检验",
+        "release": false
       }
     }
   }
