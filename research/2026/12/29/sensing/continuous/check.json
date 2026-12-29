@@ -1,0 +1,26 @@
+[
+  {
+    "task": "crashbox",
+    "matches": "forced-fit",
+    "external": 0,
+    "hindsight_oracle": 2
+  },
+  {
+    "task": "hydraulic",
+    "matches": "raw",
+    "external": 4,
+    "hindsight_oracle": 4
+  },
+  {
+    "task": "crashbox",
+    "matches": "local",
+    "external": 0,
+    "hindsight_oracle": 0
+  },
+  {
+    "task": "hydraulic",
+    "matches": "raw",
+    "external": 2,
+    "hindsight_oracle": 2
+  }
+]

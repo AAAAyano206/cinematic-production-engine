@@ -228,6 +228,12 @@
         "local": "research/2026/12/29/sensing",
         "summary": "新两族对切断继承十二胜四负，压溃盒拒绝有益迁移，未晋级",
         "release": false
+      },
+      "可达性审计": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+        "local": "research/2026/12/29/sensing",
+        "summary": "核验布尔选择器的能力上限，七系统连续校正新题封存",
+        "release": false
       }
     }
   }
