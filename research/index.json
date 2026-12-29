@@ -320,6 +320,12 @@
         "local": "research/2026/12/29/events",
         "summary": "封存三代研究规则和全新双系统，开发筛查未晋级，保留诊断",
         "release": false
+      },
+      "锁定预测": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+        "local": "research/2026/12/29/events",
+        "summary": "封存两批未知系统的事件预测、表达式档案与原始轨迹摘要，尚未生成评价真值",
+        "release": false
       }
     }
   }
