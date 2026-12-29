@@ -1,0 +1,43 @@
+{
+  "project": {
+    "kind": "ProjectSpec",
+    "version": "1.0.0",
+    "id": "cpu-rollover",
+    "prompt": "四秒连续跟拍双车翻滚",
+    "clocks": {
+      "physics_hz": 1200,
+      "condition_hz": 120,
+      "generation_fps": 24,
+      "output_fps": 24
+    },
+    "duration_s": 4
+  },
+  "story": {
+    "kind": "StorySpec",
+    "version": "1.0.0",
+    "id": "story-01",
+    "project_id": "cpu-rollover",
+    "beats": [
+      "parallel motion",
+      "contact",
+      "separation and rollover"
+    ],
+    "shot_ids": [
+      "shot-01"
+    ],
+    "planner": "template-v1"
+  },
+  "shot": {
+    "kind": "ShotSpec",
+    "version": "1.0.0",
+    "id": "shot-01",
+    "start_frame": 0,
+    "end_frame_exclusive": 96,
+    "instance_ids": [
+      "car-a",
+      "car-b"
+    ],
+    "framing": "wide",
+    "shutter_s": 0.010416666666666666
+  }
+}

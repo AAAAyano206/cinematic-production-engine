@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-12-29",
+    "timezone": "Asia/Shanghai",
+    "engine": "cinematic-production-engine",
+    "goal": "CPU 演示从受限中文输入规划预演，真实镜头使用单独编写的连续摄影机。",
+    "limitations": "构图通过只覆盖规则内样例，双车挤压位置被挡。",
+    "next": "固定轨迹，验证能同时看到轮、墩和车顶着地的另一条机位。",
+    "source": {
+      "shot-reference-analysis": "a4299bf16822e67b3e18eaff1e4e4dcb802fc392",
+      "chase-continuity": "a442ea7c78945a1ad29715b470b80cd625f21ce2",
+      "chase-camera-previs": "86dcb6a4a5863470896116f6647887fa3651d522",
+      "vehicle-framing-audit": "d65d605bd5291e9c5ce87087db3eef794430dbac",
+      "wheel-shutter-study": "5010465943cf4f8debadae383f1bedfda7bce327",
+      "cinematic-conform": "14131b1ae6110e6aced7c424893eceae0deae0a6",
+      "contact-sound-events": "58416a5a96578921d086e7840e95369b1329e636"
+    },
+    "media": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-refit/shot/wide",
+    "film_sha256": "28a6c46193bd80cfdaa3dc2cb378b8bb684fe81b6bc80b2366d4636700ffff3c",
+    "stage": "P1",
+    "passed": false
+  }
+]

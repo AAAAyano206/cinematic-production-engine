@@ -1,0 +1,60 @@
+# 电影制作引擎
+
+**规划单镜头和映射帧时钟。** [五引擎四秒预演与实跑记录](https://github.com/AAAAyano206/epic-scene-replication/tree/main/contracts) · [宽机位画面](https://github.com/AAAAyano206/epic-scene-replication/blob/main/contracts/evidence/wide/preview.mp4)
+
+## 架构
+
+```mermaid
+flowchart LR
+    A["提示词"] --> B["四秒模板"] --> C["镜头和时间映射"] --> D["摄影机与声音标记"]
+```
+
+## 安装与快速开始
+
+Python 3.10+、NumPy。带画面导出的跨仓预演需要 FFmpeg。
+
+```bash
+python -m pip install ".[test]"
+cpe examples/input.json --out output
+python -m pytest -q
+python examples/reproduce.py --out output
+```
+
+读取包含提示词与景别的 JSON，输出 ProjectSpec、StorySpec、ShotSpec。加入 120 Hz SceneState 序列可输出与影片同钟的 CameraState。 [输入示例](examples/input.json) · [实际输出示例](examples/output.json)
+
+## Python SDK
+
+`plan(prompt, framing)`、`camera_states(project, shot, states)`、`conform_audio_events(project, shot, events)`。 输入输出字段及坐标轴遵循[主仓协议](https://github.com/AAAAyano206/epic-scene-replication/tree/main/contracts)。命令执行失败时返回退出码 2，评价结果中的 fail 是实验结论，仍会写出报告。
+
+## 技术边界
+
+支持指定含「翻滚」「翻覆」或 rollover 的四秒模板。输出镜头规划、局部跟拍与时间标记。任意脚本生成、镜头调度、导演模型、视听混合及跨镜延续待接入。快门记录用于协议，当前预演没有曝光内积分。
+
+## 来源与研究迁移
+
+复用精确分数时间轴与声音对齐算法，摄影机世界至 OpenCV 变换由当前 SDK 构建。 历史由项目归档入口管理。 [可追溯来源](docs/sources.md) · [许可证状态](LICENSE)
+
+## 同工程仓库
+
+[项目主仓](https://github.com/AAAAyano206/epic-scene-replication) · [车辆动力学](https://github.com/AAAAyano206/cinematic-vehicle-dynamics) · [神经渲染](https://github.com/AAAAyano206/cinematic-neural-rendering) · [制作](https://github.com/AAAAyano206/cinematic-production-engine) · [世界模型](https://github.com/AAAAyano206/cinematic-world-model) · [评价](https://github.com/AAAAyano206/cinematic-evaluation)
+
+## 研究交接 · 2026-12-29
+[日报](research/2026/12/29) · [知识库](knowledge) · [接力计划](roadmap) · [验收基准](baselines) · [同刻视频、慢放与消融](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-refit/shot)
+
+CPU 演示从受限中文输入规划预演，真实镜头使用单独编写的连续摄影机。构图通过只覆盖规则内样例，双车挤压位置被挡。 [五引擎集成验证](https://github.com/AAAAyano206/epic-scene-replication/tree/main/contracts)。下图来自主仓实跑的对照镜头，独立 CPU 示例的能力见上文。
+
+![四秒抽帧](research/2026/12/29/eight.jpg)
+
+### 保留原提交的研究来源
+
+- [shot-reference-analysis](heritage/shot-reference-analysis) · a4299bf16822e67b3e18eaff1e4e4dcb802fc392
+- [chase-continuity](heritage/chase-continuity) · a442ea7c78945a1ad29715b470b80cd625f21ce2
+- [chase-camera-previs](heritage/chase-camera-previs) · 86dcb6a4a5863470896116f6647887fa3651d522
+- [vehicle-framing-audit](heritage/vehicle-framing-audit) · d65d605bd5291e9c5ce87087db3eef794430dbac
+- [wheel-shutter-study](heritage/wheel-shutter-study) · 5010465943cf4f8debadae383f1bedfda7bce327
+- [cinematic-conform](heritage/cinematic-conform) · 14131b1ae6110e6aced7c424893eceae0deae0a6
+- [contact-sound-events](heritage/contact-sound-events) · 58416a5a96578921d086e7840e95369b1329e636
+
+旧脚本按当时环境保存，不随 SDK 执行。原路径和失效引用用[跨仓映射](https://github.com/AAAAyano206/epic-scene-replication/tree/main/docs/refit/migration)查找。原文件许可没有改变。
+
+[epic-scene-replication](https://github.com/AAAAyano206/epic-scene-replication) · [cinematic-evaluation](https://github.com/AAAAyano206/cinematic-evaluation) · [cinematic-neural-rendering](https://github.com/AAAAyano206/cinematic-neural-rendering) · [cinematic-vehicle-dynamics](https://github.com/AAAAyano206/cinematic-vehicle-dynamics) · [cinematic-world-model](https://github.com/AAAAyano206/cinematic-world-model)
