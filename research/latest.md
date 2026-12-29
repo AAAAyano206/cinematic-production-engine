@@ -3,3 +3,5 @@
 [2026-12-29 · 导演、机位与输出](2026/12/29/) · [结构化记录](index.json)
 
 [四秒全程双车实验](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-register) · 登记双工位 12 条四秒主片和同步慢放，按输入状态和机位校验组别。两轮共 708 卡秒。静音物理实验，全片制作暂停。 P1 退回，跨模板待验证。
+
+[四秒摄影纠偏 · Cosmos](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　四秒与五倍慢放按原视频包逐一核对。七组单片、两组四屏均保留正慢放，媒体核验通过与视觉验收分开。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/cosmos.json)。P1 退回，跨模板待验证。
