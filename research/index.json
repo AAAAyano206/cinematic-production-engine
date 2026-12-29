@@ -246,6 +246,12 @@
         "local": "research/2026/12/29/sensing",
         "summary": "连续校正三项盲检和七族逐格上限，冻结只做权重混合的方法",
         "release": false
+      },
+      "状态轨迹": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+        "local": "research/2026/12/29/sensing",
+        "summary": "学习节点观测方程并直接预测轨迹，压溃盒产生大误差，保留失败",
+        "release": false
       }
     }
   }
