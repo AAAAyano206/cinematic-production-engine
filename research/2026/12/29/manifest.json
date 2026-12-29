@@ -91,6 +91,12 @@
       "local": "research/2026/12/29/method",
       "summary": "独立双批、材料和频率配对、七臂同题。开发完成，等待盲测，P1 不放行。",
       "release": false
+    },
+    "首次盲测": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-method",
+      "local": "research/2026/12/29/method",
+      "summary": "两批 3/8 格通过，未证明持续进化。5,120 次盲题响应重放一致。P1 未放行。",
+      "release": false
     }
   }
 }
