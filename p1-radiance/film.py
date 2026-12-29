@@ -8,7 +8,10 @@ def path(j,w,arc):
     eye=np.array([-.10+3.68*math.sin(phi),.94+.11*math.cos(phi),.26+3.94*math.cos(phi)])
     if arc:eye=np.array([-.10+4.18*math.sin(phi),.90+.09*math.cos(phi),.26+4.04*math.cos(phi)])
     target=np.array([-.1,.22,.26])
-    if arc>=2:
+    if arc==6:
+        from framing import design
+        eye,target=design()[0][j],design()[1][j]
+    elif arc>=2:
         from course import aim
         eye,target=aim(j,arc)
     z=target-eye;z/=np.linalg.norm(z)
@@ -16,7 +19,8 @@ def path(j,w,arc):
     y=np.cross(z,x); R=np.stack([x,y,z])
     V=np.eye(4);V[:3,:3]=R;V[:3,3]=-R@eye
     f=(.665 if arc else .61)*w
-    if arc>=2:f=(.675 if arc==2 else .775)*w
+    if arc>=2:f=(.675 if arc in (2,5) else .775)*w
+    if arc==6:f=design()[2]*w
     return X(V),X([[f,0,w/2],[0,f,w*.375],[0,0,1]])
 def restore(key,b):
     ck=t.load(Path('out')/key/'state.pt',weights_only=True,map_location=D)

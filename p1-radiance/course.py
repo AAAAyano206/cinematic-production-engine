@@ -5,16 +5,16 @@ from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter1d
 @lru_cache
 def course(arc):
-    a=np.load('metric.npy')
+    a=np.load('track.npy' if arc==5 else 'metric.npy')
     # Select only training cameras and smoothly distribute time by distance.
-    ix=np.arange(3,71) if arc==2 else np.arange(3,19)
+    ix=np.arange(3,71) if arc in (2,5) else np.arange(3,19)
     ix=ix[(ix%15!=5)&(ix%15!=11)]
     xyz=a[ix,:3,3]
-    if arc==2:xyz[-1]=xyz[0]
+    if arc in (2,5):xyz[-1]=xyz[0]
     b=np.r_[0,np.cumsum(np.linalg.norm(np.diff(xyz,axis=0),axis=1))]
-    s=CubicSpline(b/b[-1],xyz,bc_type='periodic' if arc==2 else 'natural')
+    s=CubicSpline(b/b[-1],xyz,bc_type='periodic' if arc in (2,5) else 'natural')
     samples=s(np.arange(480)/480.)
-    return gaussian_filter1d(samples,7,axis=0,mode='wrap' if arc==2 else 'nearest')
+    return gaussian_filter1d(samples,7,axis=0,mode='wrap' if arc in (2,5) else 'nearest')
 def aim(j,arc):
     if arc==4:
         eye=CubicSpline(np.arange(480),course(3))(j*.86)
