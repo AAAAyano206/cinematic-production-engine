@@ -221,6 +221,12 @@
       "local": "research/2026/12/29/sensing",
       "summary": "封存新两族全部五十六组预测和采点决策，暂未计算评价真值",
       "release": false
+    },
+    "第二次盲验": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+      "local": "research/2026/12/29/sensing",
+      "summary": "新两族对切断继承十二胜四负，压溃盒拒绝有益迁移，未晋级",
+      "release": false
     }
   }
 }
