@@ -15,3 +15,5 @@ CPU 演示从受限中文输入规划预演，真实镜头使用单独编写的�
 [四秒摄影纠偏 · Timing](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　两组时长控制与原始返回包分别追溯，所有窗口取前四秒。持续滑行可留在片尾，不把补齐参考时长当作生成帧率提升。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/timing.json)。P1 退回，跨模板待验证。
 
 [四秒轮端与顶载 · Joint](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　四条 H3 作业生成回执与同源慢放校验。四片含基准的盲审均退回，Joint 另审。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/review/blind.md)。P1 退回，跨模板待验证。
+
+[四秒轮端与顶载 · Field](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　三条同期干预和一条末步探索片核验。保留同源慢放和同刻四屏，禁止扩片。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/second/normal.mp4)。P1 退回，跨模板待验证。

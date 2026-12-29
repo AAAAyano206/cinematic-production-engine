@@ -51,5 +51,12 @@
     "limitation": "四片含基准的盲审均退回，Joint 另审。",
     "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/review/blind.md",
     "release": false
+  },
+  "coupled_field": {
+    "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled",
+    "experiment": "三条同期干预和一条末步探索片核验",
+    "limitation": "保留同源慢放和同刻四屏，禁止扩片。",
+    "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/second/normal.mp4",
+    "release": false
   }
 }
