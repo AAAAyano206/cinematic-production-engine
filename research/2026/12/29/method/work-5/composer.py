@@ -1,0 +1,125 @@
+"""Two-stage synthesis. Instructions act on a stream of regression problems.
+Every invocation starts without fitted weights, boundaries or chosen axes."""
+import json,time,itertools,sys
+import numpy as np
+from data import root,put
+from method import inputs,solve,digest,fit,predict
+def read(p):return json.loads(p.read_bytes())
+def objective(e):
+    return float(e.mean()+.18*np.quantile(e,.95)+.09*e.max())
+def assemble(x,axis,cols,curve,cross):
+    z=x[:,axis]
+    base=np.column_stack([np.ones(len(x))]+[x[:,i] for i in cols]+[x[:,i]*x[:,j] for i,j in cross])
+    a=np.column_stack([np.ones(len(z))]+[z**i for i in range(1,curve['power']+1)]+
+                      [np.maximum(0,z-k)**curve['spline'] for k in curve['knots']])
+    return (base[:,:,None]*a[:,None,:]).reshape(len(z),-1)
+def choose(loss,how):
+    if how=='rms':return float(np.sqrt(np.mean(loss**2)))
+    if how=='worst':return float(loss.mean()+.14*loss.max())
+    if how=='mix':return objective(loss)
+    if how=='bulk':return float(np.mean(loss))
+    raise ValueError(how)
+def estimate(rec,rows):
+    if 'axis' not in rec:return predict(rec,rows)
+    p,x,_=inputs(rows)
+    a=assemble(x,rec['axis'],rec['cols'],rec['curve'],rec['cross'])
+    return np.clip(8+20*(p+p*(1-p)*(a@rec['weights'])),8,28)
+def generate(program,train):
+    if not program:return fit([],train)
+    p,x,span=inputs(train)
+    y=(np.array([r['truth'] for r in train])-8)/20-p
+    w=p*(1-p)
+    front=program[0]
+    # The response chooses the primary split variable at fit time.
+
+    # Conditional split search removes the best global linear trend first.
+    design=w[:,None]*np.column_stack((np.ones(len(x)),x))
+    _,residual=solve(design,y)
+    scores=[]
+    for j in range(5):
+        z=x[:,j,None]
+        aug=np.column_stack((design,design*z,design*z*z,design*z*z*z))
+        _,eps=solve(aug,y)
+        scores.append(choose(abs(eps*span)* (1+abs(residual*span) if front['focus']=='tails' else 1),front['select']))
+    axis=int(np.argmin(scores))
+    rest=[i for i in range(5) if i!=axis]
+    knots=np.quantile(x[:,axis],front['quantiles']).tolist() if front['quantiles'] else []
+    curve=dict(power=front['power'],knots=knots,spline=front['spline'])
+    # Twelve proposals, including conditioned subsets and full context.
+    sets=[list(a) for k in (1,2,3,4) for a in itertools.combinations(rest,k)]
+    sets=sets[:7]+sets[-5:]
+    records=[];audit=[]
+    for cols in sets:
+        cross=[]
+        mat=assemble(x,axis,cols,curve,cross)*w[:,None]
+        beta,err=solve(mat,y)
+        if len(program)>1:
+            ins=program[1]
+            # Scores and emitted interactions are conditioned on the parent's mistakes.
+            s=err*span
+            if ins['diagnose']=='tail':s=s*abs(s)
+            if ins['diagnose']=='spread':s=abs(s)-abs(s).mean()
+            channels=[]
+            for i,j in itertools.combinations_with_replacement(cols,2):
+                if ins['pairs']=='distinct' and i==j:continue
+                if ins['pairs']=='squares' and i!=j:continue
+                v=x[:,i]*x[:,j]
+                joint=w[:,None]*v[:,None]*np.column_stack([x[:,axis]**k for k in range(4)])
+                if ins['rank']=='partial':
+                    joint-=mat@np.linalg.solve(mat.T@mat+np.eye(mat.shape[1])*1e-5,mat.T@joint)
+                value=abs(s@joint)/(np.linalg.norm(joint,axis=0)+1e-9)
+                channels.append((float(max(value)),i,j))
+            channels.sort(reverse=True)
+            cross=[[i,j] for _,i,j in channels[:ins['limit']]]
+            mat=assemble(x,axis,cols,curve,cross)*w[:,None]
+            beta,err=solve(mat,y)
+        record=dict(axis=axis,cols=cols,curve=curve,cross=cross)
+        audit.append(dict(**record,score=choose(abs(err*span),program[-1]['select'])))
+        records.append(dict(**record,weights=beta.tolist()))
+    i=min(range(len(records)),key=lambda j:audit[j]['score'])
+    return records[i],dict(winner=i,candidates=audit)
+def space(seed,n):
+    rng=np.random.default_rng(seed)
+    def draw(seq):return seq[int(rng.integers(len(seq)))]
+    def node():
+        k=draw([0,1,2,3,4])
+        return dict(power=draw([1,2,3,4,5,6]),quantiles=np.linspace(0,1,k+2)[1:-1].tolist(),
+                    spline=draw([1,2,3]),focus=draw(['all','tails']),select=draw(['rms','worst','mix','bulk']))
+    def meta():
+        return dict(diagnose=draw(['tail','signed','spread']),pairs=draw(['all','squares','distinct']),
+                    rank=draw(['partial','direct']),limit=draw([1,2,3,4,6,8]),select=draw(['rms','worst','mix','bulk']))
+    return [node() for _ in range(n)],[meta() for _ in range(n)],[node() for _ in range(n)]
+def search(path,seed=42073,n=64):
+    start=time.monotonic()
+    x=read(root/'edges.json')['rows']; base=read(root/'dev.json')['rows']; border=read(root/'collar.json')['rows']
+    # Paired evaluations of both mechanisms on the same two training splits.
+    folds=[(x,base+border),(base[:384],x+border)]
+    def check(program):
+        metrics=[];streams=[]
+        for train,valid in folds:
+            model,trace=generate(program,train)
+            yhat=estimate(model,valid)
+            e=abs(yhat-[t['truth'] for t in valid])*inputs(valid)[2]/20
+            streams.append(digest(trace))
+            for values in (e[:-len(border)],e[-len(border):]):
+                metrics.append(dict(mean=float(values.mean()),worst=float(values.max()),hits=int(sum(values<=1)),loss=objective(values)))
+        return dict(program=program,loss=float(np.mean([a['loss'] for a in metrics])),groups=metrics,trace=streams)
+    rootrow=check([])
+    put(path/'m0.json',[])
+    records=dict(m0=rootrow)
+    pool,edits,fresh=space(seed,n)
+    for name in ('m1','m2','cut'):
+        if name=='m1':programs=[[a] for a in pool]
+        elif name=='m2':programs=[read(path/'m1.json')+[b] for b in edits]
+        else:programs=[[a,b] for a,b in zip(fresh,edits)]
+        trials=[check(prog) for prog in programs]
+        parent=rootrow if name!='m2' else records['m1']['selected']
+        for item in trials:
+            item['ok']=all(a['mean']<=.98*b['mean'] and a['worst']<=b['worst'] and a['hits']>=b['hits']
+                           for a,b in zip(item['groups'],parent['groups']))
+        chosen=min(trials,key=lambda d:(not d['ok'],d['loss']))
+        records[name]=dict(attempts=trials,selected=chosen)
+        put(path/(name+'.json'),chosen['program'])
+        print(name,chosen['ok'],chosen['program'],[[round(x['mean'],3),round(x['worst'],3)] for x in chosen['groups']],flush=True)
+    put(path/'search.json',dict(**records,seed=seed,width=n,seconds=time.monotonic()-start))
+if __name__=='__main__':search(root/'work-5')

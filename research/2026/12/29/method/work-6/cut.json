@@ -1,0 +1,1 @@
+[{"power":6,"quantiles":[0.3333333333333333,0.6666666666666666],"spline":1,"focus":"tails","select":"mix"},{"diagnose":"signed","pairs":"all","rank":"direct","limit":6,"select":"worst","rewrite":"refine","graft":{"power":4,"quantiles":[0.2,0.4,0.6000000000000001,0.8],"spline":3,"focus":"tails","select":"rms"}}]

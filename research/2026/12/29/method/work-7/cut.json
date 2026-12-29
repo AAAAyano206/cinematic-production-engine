@@ -1,0 +1,1 @@
+[{"coordinates":["s","viscous","ratioLH","h"],"power":1,"quantiles":[0.2,0.4,0.6000000000000001,0.8],"spline":1,"focus":"all","select":"rms"},{"diagnose":"signed","pairs":"distinct","rank":"direct","limit":8,"select":"mix","rewrite":"deep","graft":{"coordinates":["s","d","l","h"],"power":5,"quantiles":[],"spline":1,"focus":"tails","select":"mix"}}]

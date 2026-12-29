@@ -1,0 +1,1 @@
+[{"power":6,"quantiles":[0.2,0.4,0.6000000000000001,0.8],"spline":1,"focus":"all","select":"bulk"},{"diagnose":"tail","pairs":"distinct","rank":"direct","limit":8,"select":"worst"}]

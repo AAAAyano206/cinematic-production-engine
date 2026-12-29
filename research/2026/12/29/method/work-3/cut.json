@@ -1,0 +1,1 @@
+{"body":[{"signal":"signed","op":"curvature","knots":"mid","rank":"partial","route":"best","branch":"gate","select":"tail"},{"signal":"absolute","op":"tail","knots":"scan","rank":"direct","route":"spread","branch":"interact","select":"bulk"}],"rule":["correction",4,"cap"]}
