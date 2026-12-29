@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+compiled-shots.json
+shooting-sheet.md
