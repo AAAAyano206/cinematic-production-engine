@@ -1,0 +1,5 @@
+-r requirements.txt
+bpy==4.5.3
+opencv-python-headless==4.11.0.86
+moderngl==5.13.0
+glcontext==3.2.0

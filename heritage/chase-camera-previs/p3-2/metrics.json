@@ -1,0 +1,27 @@
+{
+  "name": "curve",
+  "sha256": "d4e660ef68d69785a2d98802393bdbb0b37ede170b9fc98f9008d9ed17d1da0a",
+  "stage": 2,
+  "driver": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "seconds": 7.212909107794985,
+  "view": 2,
+  "gain": -1.0,
+  "exposure": 0.0017,
+  "min_corr": 0.9179702505132232,
+  "mean_corr": [
+    0.9743273798239308,
+    0.951956377831839
+  ],
+  "rms": 37.84018577228,
+  "foot_p95": 8.333333333333334,
+  "max_cond": 2.4965573821100198,
+  "border_px": 290.90931664309886,
+  "reverse": 0,
+  "max_err": 0.1542396892823137,
+  "worst": 455,
+  "min_delta": 3.5997298177083334,
+  "max_delta": 5.200440538194444,
+  "frames": 480,
+  "valid": true
+}
