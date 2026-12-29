@@ -1,0 +1,1 @@
+[{"coords":["s","f","w","h"],"warp":"left","power":4,"nodes":6,"hinge":2,"signal":"signed","ridge":1e-05,"sort":"mean"},{"width":4,"diag":true,"sort":"edge","ridge":1e-06,"repair":"refine","focus":"tail"}]

@@ -98,6 +98,12 @@
         "local": "research/2026/12/29/method",
         "summary": "两批 3/8 格通过，未证明持续进化。5,120 次盲题响应重放一致。P1 未放行。",
         "release": false
+      },
+      "二次封存": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-method",
+        "local": "research/2026/12/29/method",
+        "summary": "首次盲测 3/8 格。更换两批未见题并冻结十臂方案，保留原否决与旧对照。",
+        "release": false
       }
     }
   }
