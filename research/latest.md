@@ -13,3 +13,5 @@
 [四秒轮端与顶载 · Joint](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　四条 H3 作业生成回执与同源慢放校验。四片含基准的盲审均退回，Joint 另审。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/review/blind.md)。P1 退回，跨模板待验证。
 
 [四秒轮端与顶载 · Field](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　三条同期干预和一条末步探索片核验。保留同源慢放和同刻四屏，禁止扩片。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/second/normal.mp4)。P1 退回，跨模板待验证。
+
+[四秒轮端与顶载 · Load](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　十条神经生成回执与同源媒体验真，保留低机位失败对照。P1 几何和视觉均未放行。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/evidence/third.json)。P1 退回，跨模板待验证。

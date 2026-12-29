@@ -1,0 +1,1144 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "decode_threads": 1,
+  "duration_seconds": 4,
+  "slow_factor": 5,
+  "script_sha256": "b2988a2ade118b1bb4a739be44dcb7265d644a961514583c87c8d399394239d9",
+  "directories": [
+    {
+      "directory": "research/2026-12-29-coupled/elastic",
+      "ok": true,
+      "normal": {
+        "path": "research/2026-12-29-coupled/elastic/normal.mp4",
+        "ok": true,
+        "size_bytes": 7743497,
+        "sha256": "dd610d6289fdd16808508dc44583aaf924af13888f191e074550667fc928a33e",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "120/1",
+          "nominal_fps": "120/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "c78846864f876ac2355893626544320b5e87b610a33f0efa4dad9af6c8d73021",
+        "ordered_video_packet_sha256": "2fc756805a6a22c39670906864e77027ca32eb009603cdfc84930589fe857c89",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 61312,
+          "last_frame_duration_ticks": 128,
+          "container_duration_ticks": 61440,
+          "duration_seconds": 4.0,
+          "duration_exact": "4",
+          "constant_pts_step_ticks": 128,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 4.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 4.0,
+            "video_track": 4.0,
+            "container": 4.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "slow": {
+        "path": "research/2026-12-29-coupled/elastic/slow.mp4",
+        "ok": true,
+        "size_bytes": 7743517,
+        "sha256": "019a4f4b3c741cbb7347c4a6a7787df74c06cf331af65d94468fa2321ef8a4b7",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "24/1",
+          "nominal_fps": "24/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "c78846864f876ac2355893626544320b5e87b610a33f0efa4dad9af6c8d73021",
+        "ordered_video_packet_sha256": "2fc756805a6a22c39670906864e77027ca32eb009603cdfc84930589fe857c89",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 306560,
+          "last_frame_duration_ticks": 640,
+          "container_duration_ticks": 307200,
+          "duration_seconds": 20.0,
+          "duration_exact": "20",
+          "constant_pts_step_ticks": 640,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 20.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 20.0,
+            "video_track": 20.0,
+            "container": 20.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "same_source": {
+        "ok": true,
+        "same_frame_count": true,
+        "decoded_frames_identical_in_order": true,
+        "decoded_frame_mismatch_count": 0,
+        "first_paired_frame_mismatch_indices": [],
+        "encoded_video_packets_identical_in_order": true,
+        "timing": {
+          "ok": true,
+          "factor": "5",
+          "factor_source": "argument",
+          "observed_factor": "5",
+          "quantization_tolerance_seconds": 0.000390625,
+          "max_frame_time_error_seconds": 0.0,
+          "frame_timing_mismatch_count": 0,
+          "first_frame_timing_mismatch_indices": [],
+          "duration_error_seconds": 0.0,
+          "duration_scales": true
+        }
+      },
+      "packet_alignment": {
+        "ok": true,
+        "compared_packet_count": 480,
+        "order": "demux",
+        "max_time_error_seconds": {
+          "pts": 0.0,
+          "dts": 0.0,
+          "duration": 0.0
+        },
+        "time_tolerance_seconds": 0.000390625,
+        "mismatch_counts": {
+          "data_hash": 0,
+          "pts": 0,
+          "dts": 0,
+          "duration": 0
+        },
+        "first_mismatch_indices": {
+          "data_hash": [],
+          "pts": [],
+          "dts": [],
+          "duration": []
+        }
+      },
+      "acceptance_checks": {
+        "normal_all_frames_unique": true,
+        "normal_duration": true,
+        "slow_all_frames_unique": true,
+        "slow_duration": true,
+        "paired_media": true,
+        "packet_alignment": true
+      }
+    },
+    {
+      "directory": "research/2026-12-29-coupled/floors",
+      "ok": true,
+      "normal": {
+        "path": "research/2026-12-29-coupled/floors/normal.mp4",
+        "ok": true,
+        "size_bytes": 9841643,
+        "sha256": "cf483d52268c4466792dc1a65b06d746c974e18a5cf829aa604300358d150eb7",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "120/1",
+          "nominal_fps": "120/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "f84a6d592a6b06c18bd9794576288aeb4f48a9e41439a83de1ddc2f8f5d9d150",
+        "ordered_video_packet_sha256": "dda8242a665a413af2555c57b921979562670b12ff2b11713e1e11dbee791f6a",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 61312,
+          "last_frame_duration_ticks": 128,
+          "container_duration_ticks": 61440,
+          "duration_seconds": 4.0,
+          "duration_exact": "4",
+          "constant_pts_step_ticks": 128,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 4.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 4.0,
+            "video_track": 4.0,
+            "container": 4.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "slow": {
+        "path": "research/2026-12-29-coupled/floors/slow.mp4",
+        "ok": true,
+        "size_bytes": 9841643,
+        "sha256": "1608b5457641af841ec6ce4c574d33121f8e7bebba138bd69f26dd6101f593c6",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "24/1",
+          "nominal_fps": "24/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "f84a6d592a6b06c18bd9794576288aeb4f48a9e41439a83de1ddc2f8f5d9d150",
+        "ordered_video_packet_sha256": "dda8242a665a413af2555c57b921979562670b12ff2b11713e1e11dbee791f6a",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 306560,
+          "last_frame_duration_ticks": 640,
+          "container_duration_ticks": 307200,
+          "duration_seconds": 20.0,
+          "duration_exact": "20",
+          "constant_pts_step_ticks": 640,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 20.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 20.0,
+            "video_track": 20.0,
+            "container": 20.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "same_source": {
+        "ok": true,
+        "same_frame_count": true,
+        "decoded_frames_identical_in_order": true,
+        "decoded_frame_mismatch_count": 0,
+        "first_paired_frame_mismatch_indices": [],
+        "encoded_video_packets_identical_in_order": true,
+        "timing": {
+          "ok": true,
+          "factor": "5",
+          "factor_source": "argument",
+          "observed_factor": "5",
+          "quantization_tolerance_seconds": 0.000390625,
+          "max_frame_time_error_seconds": 0.0,
+          "frame_timing_mismatch_count": 0,
+          "first_frame_timing_mismatch_indices": [],
+          "duration_error_seconds": 0.0,
+          "duration_scales": true
+        }
+      },
+      "packet_alignment": {
+        "ok": true,
+        "compared_packet_count": 480,
+        "order": "demux",
+        "max_time_error_seconds": {
+          "pts": 0.0,
+          "dts": 0.0,
+          "duration": 0.0
+        },
+        "time_tolerance_seconds": 0.000390625,
+        "mismatch_counts": {
+          "data_hash": 0,
+          "pts": 0,
+          "dts": 0,
+          "duration": 0
+        },
+        "first_mismatch_indices": {
+          "data_hash": [],
+          "pts": [],
+          "dts": [],
+          "duration": []
+        }
+      },
+      "acceptance_checks": {
+        "normal_all_frames_unique": true,
+        "normal_duration": true,
+        "slow_all_frames_unique": true,
+        "slow_duration": true,
+        "paired_media": true,
+        "packet_alignment": true
+      }
+    },
+    {
+      "directory": "research/2026-12-29-coupled/floor4",
+      "ok": true,
+      "normal": {
+        "path": "research/2026-12-29-coupled/floor4/normal.mp4",
+        "ok": true,
+        "size_bytes": 7735003,
+        "sha256": "077363503079aafd9bbdee65c87233a012492574ea39b007ecea43fff97c5a5e",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "120/1",
+          "nominal_fps": "120/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "a544b12f4d28819dd8c52418a446a75da9481ded678b54d8d427f8169034d024",
+        "ordered_video_packet_sha256": "2351722a064994cb047a1624a3bc05e47846012f177f95ded5005b045233cdef",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 61312,
+          "last_frame_duration_ticks": 128,
+          "container_duration_ticks": 61440,
+          "duration_seconds": 4.0,
+          "duration_exact": "4",
+          "constant_pts_step_ticks": 128,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 4.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 4.0,
+            "video_track": 4.0,
+            "container": 4.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "slow": {
+        "path": "research/2026-12-29-coupled/floor4/slow.mp4",
+        "ok": true,
+        "size_bytes": 7735023,
+        "sha256": "e83661c40605fdc73241ee005ccd82a58e6a27901fb2d78c25cb8b76b09c90a7",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "24/1",
+          "nominal_fps": "24/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "a544b12f4d28819dd8c52418a446a75da9481ded678b54d8d427f8169034d024",
+        "ordered_video_packet_sha256": "2351722a064994cb047a1624a3bc05e47846012f177f95ded5005b045233cdef",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 306560,
+          "last_frame_duration_ticks": 640,
+          "container_duration_ticks": 307200,
+          "duration_seconds": 20.0,
+          "duration_exact": "20",
+          "constant_pts_step_ticks": 640,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 20.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 20.0,
+            "video_track": 20.0,
+            "container": 20.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "same_source": {
+        "ok": true,
+        "same_frame_count": true,
+        "decoded_frames_identical_in_order": true,
+        "decoded_frame_mismatch_count": 0,
+        "first_paired_frame_mismatch_indices": [],
+        "encoded_video_packets_identical_in_order": true,
+        "timing": {
+          "ok": true,
+          "factor": "5",
+          "factor_source": "argument",
+          "observed_factor": "5",
+          "quantization_tolerance_seconds": 0.000390625,
+          "max_frame_time_error_seconds": 0.0,
+          "frame_timing_mismatch_count": 0,
+          "first_frame_timing_mismatch_indices": [],
+          "duration_error_seconds": 0.0,
+          "duration_scales": true
+        }
+      },
+      "packet_alignment": {
+        "ok": true,
+        "compared_packet_count": 480,
+        "order": "demux",
+        "max_time_error_seconds": {
+          "pts": 0.0,
+          "dts": 0.0,
+          "duration": 0.0
+        },
+        "time_tolerance_seconds": 0.000390625,
+        "mismatch_counts": {
+          "data_hash": 0,
+          "pts": 0,
+          "dts": 0,
+          "duration": 0
+        },
+        "first_mismatch_indices": {
+          "data_hash": [],
+          "pts": [],
+          "dts": [],
+          "duration": []
+        }
+      },
+      "acceptance_checks": {
+        "normal_all_frames_unique": true,
+        "normal_duration": true,
+        "slow_all_frames_unique": true,
+        "slow_duration": true,
+        "paired_media": true,
+        "packet_alignment": true
+      }
+    },
+    {
+      "directory": "research/2026-12-29-coupled/floor12",
+      "ok": true,
+      "normal": {
+        "path": "research/2026-12-29-coupled/floor12/normal.mp4",
+        "ok": true,
+        "size_bytes": 7732500,
+        "sha256": "abc4df179c6eaee3e5dc9a0c9e07fb9e580dbdc707287a256677906e4bf87451",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "120/1",
+          "nominal_fps": "120/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "e541f789e44b6ae23e219c9ce394d568f2497dc648c414ed65f384a4c9950d5f",
+        "ordered_video_packet_sha256": "020cba74f6c7650017a13223c614fbda005d33472fd6bdb589b71d4ecf983a82",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 61312,
+          "last_frame_duration_ticks": 128,
+          "container_duration_ticks": 61440,
+          "duration_seconds": 4.0,
+          "duration_exact": "4",
+          "constant_pts_step_ticks": 128,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 4.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 4.0,
+            "video_track": 4.0,
+            "container": 4.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "slow": {
+        "path": "research/2026-12-29-coupled/floor12/slow.mp4",
+        "ok": true,
+        "size_bytes": 7732520,
+        "sha256": "ffe6da0ee4713c968c88366fed70c4118b6be3ad98030bab3de566dac3e69861",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "24/1",
+          "nominal_fps": "24/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "e541f789e44b6ae23e219c9ce394d568f2497dc648c414ed65f384a4c9950d5f",
+        "ordered_video_packet_sha256": "020cba74f6c7650017a13223c614fbda005d33472fd6bdb589b71d4ecf983a82",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 306560,
+          "last_frame_duration_ticks": 640,
+          "container_duration_ticks": 307200,
+          "duration_seconds": 20.0,
+          "duration_exact": "20",
+          "constant_pts_step_ticks": 640,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 20.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 20.0,
+            "video_track": 20.0,
+            "container": 20.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "same_source": {
+        "ok": true,
+        "same_frame_count": true,
+        "decoded_frames_identical_in_order": true,
+        "decoded_frame_mismatch_count": 0,
+        "first_paired_frame_mismatch_indices": [],
+        "encoded_video_packets_identical_in_order": true,
+        "timing": {
+          "ok": true,
+          "factor": "5",
+          "factor_source": "argument",
+          "observed_factor": "5",
+          "quantization_tolerance_seconds": 0.000390625,
+          "max_frame_time_error_seconds": 0.0,
+          "frame_timing_mismatch_count": 0,
+          "first_frame_timing_mismatch_indices": [],
+          "duration_error_seconds": 0.0,
+          "duration_scales": true
+        }
+      },
+      "packet_alignment": {
+        "ok": true,
+        "compared_packet_count": 480,
+        "order": "demux",
+        "max_time_error_seconds": {
+          "pts": 0.0,
+          "dts": 0.0,
+          "duration": 0.0
+        },
+        "time_tolerance_seconds": 0.000390625,
+        "mismatch_counts": {
+          "data_hash": 0,
+          "pts": 0,
+          "dts": 0,
+          "duration": 0
+        },
+        "first_mismatch_indices": {
+          "data_hash": [],
+          "pts": [],
+          "dts": [],
+          "duration": []
+        }
+      },
+      "acceptance_checks": {
+        "normal_all_frames_unique": true,
+        "normal_duration": true,
+        "slow_all_frames_unique": true,
+        "slow_duration": true,
+        "paired_media": true,
+        "packet_alignment": true
+      }
+    },
+    {
+      "directory": "research/2026-12-29-coupled/floor36",
+      "ok": true,
+      "normal": {
+        "path": "research/2026-12-29-coupled/floor36/normal.mp4",
+        "ok": true,
+        "size_bytes": 7729724,
+        "sha256": "146a6eb8c23cd3864382d8b889362d88e0308fda654194c16a72831493d61355",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "120/1",
+          "nominal_fps": "120/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "85b6dc5a22359004e7818e76da8c0c146e13f2c63c740830da2d5c46ce85a6f3",
+        "ordered_video_packet_sha256": "5da83857cd98e85074afdd2af5d2b0d0084f32b23aa457327cfbdba858b16f21",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 61312,
+          "last_frame_duration_ticks": 128,
+          "container_duration_ticks": 61440,
+          "duration_seconds": 4.0,
+          "duration_exact": "4",
+          "constant_pts_step_ticks": 128,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 4.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 4.0,
+            "video_track": 4.0,
+            "container": 4.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "slow": {
+        "path": "research/2026-12-29-coupled/floor36/slow.mp4",
+        "ok": true,
+        "size_bytes": 7729744,
+        "sha256": "b28bd857b34e68b65133060287e6a274d3a5caa7dc69f78cf2923a9641940f30",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "24/1",
+          "nominal_fps": "24/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "85b6dc5a22359004e7818e76da8c0c146e13f2c63c740830da2d5c46ce85a6f3",
+        "ordered_video_packet_sha256": "5da83857cd98e85074afdd2af5d2b0d0084f32b23aa457327cfbdba858b16f21",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 306560,
+          "last_frame_duration_ticks": 640,
+          "container_duration_ticks": 307200,
+          "duration_seconds": 20.0,
+          "duration_exact": "20",
+          "constant_pts_step_ticks": 640,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 20.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 20.0,
+            "video_track": 20.0,
+            "container": 20.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "same_source": {
+        "ok": true,
+        "same_frame_count": true,
+        "decoded_frames_identical_in_order": true,
+        "decoded_frame_mismatch_count": 0,
+        "first_paired_frame_mismatch_indices": [],
+        "encoded_video_packets_identical_in_order": true,
+        "timing": {
+          "ok": true,
+          "factor": "5",
+          "factor_source": "argument",
+          "observed_factor": "5",
+          "quantization_tolerance_seconds": 0.000390625,
+          "max_frame_time_error_seconds": 0.0,
+          "frame_timing_mismatch_count": 0,
+          "first_frame_timing_mismatch_indices": [],
+          "duration_error_seconds": 0.0,
+          "duration_scales": true
+        }
+      },
+      "packet_alignment": {
+        "ok": true,
+        "compared_packet_count": 480,
+        "order": "demux",
+        "max_time_error_seconds": {
+          "pts": 0.0,
+          "dts": 0.0,
+          "duration": 0.0
+        },
+        "time_tolerance_seconds": 0.000390625,
+        "mismatch_counts": {
+          "data_hash": 0,
+          "pts": 0,
+          "dts": 0,
+          "duration": 0
+        },
+        "first_mismatch_indices": {
+          "data_hash": [],
+          "pts": [],
+          "dts": [],
+          "duration": []
+        }
+      },
+      "acceptance_checks": {
+        "normal_all_frames_unique": true,
+        "normal_duration": true,
+        "slow_all_frames_unique": true,
+        "slow_duration": true,
+        "paired_media": true,
+        "packet_alignment": true
+      }
+    },
+    {
+      "directory": "research/2026-12-29-coupled/floor108",
+      "ok": true,
+      "normal": {
+        "path": "research/2026-12-29-coupled/floor108/normal.mp4",
+        "ok": true,
+        "size_bytes": 7724577,
+        "sha256": "803728b6263c2a2225a2630954ac588e6300b8b0d01e2c6635b4c656faa8faa0",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "120/1",
+          "nominal_fps": "120/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "f047f43e12e776d055514d3c0915324fa851ef06913a388a8438b9c8f8c2c70f",
+        "ordered_video_packet_sha256": "670b7df04ea176a639a59d620ceefbb1500b4de0b0cebaf0278f8b498543f941",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 61312,
+          "last_frame_duration_ticks": 128,
+          "container_duration_ticks": 61440,
+          "duration_seconds": 4.0,
+          "duration_exact": "4",
+          "constant_pts_step_ticks": 128,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 4.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 4.0,
+            "video_track": 4.0,
+            "container": 4.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "slow": {
+        "path": "research/2026-12-29-coupled/floor108/slow.mp4",
+        "ok": true,
+        "size_bytes": 7724597,
+        "sha256": "f03737a82490a58d89ff66a33264da0b8941866921b95fdd6e9ba871e3231eba",
+        "stream": {
+          "codec": "h264",
+          "width": 1536,
+          "height": 864,
+          "pixel_format": "yuv420p",
+          "average_fps": "24/1",
+          "nominal_fps": "24/1",
+          "declared_frames": 480
+        },
+        "frame_count": 480,
+        "decoded_hash_count": 480,
+        "packet_count": 480,
+        "ordered_decoded_frame_sha256": "f047f43e12e776d055514d3c0915324fa851ef06913a388a8438b9c8f8c2c70f",
+        "ordered_video_packet_sha256": "670b7df04ea176a639a59d620ceefbb1500b4de0b0cebaf0278f8b498543f941",
+        "timing": {
+          "time_base": "1/15360",
+          "first_pts": 0,
+          "last_pts": 306560,
+          "last_frame_duration_ticks": 640,
+          "container_duration_ticks": 307200,
+          "duration_seconds": 20.0,
+          "duration_exact": "20",
+          "constant_pts_step_ticks": 640,
+          "distinct_pts_step_count": 1,
+          "first_missing_pts_indices": [],
+          "first_missing_original_pts_indices": [],
+          "first_original_pts_disagreement_indices": [],
+          "first_nonincreasing_pts_indices": [],
+          "first_decoder_pts_disagreement_indices": []
+        },
+        "duplicates": {
+          "unique_frames": 480,
+          "repeated_frames": 0,
+          "adjacent_repeats": 0,
+          "first_repeat_pairs": [],
+          "adjacent_repeat_indices": []
+        },
+        "checks": {
+          "frame_count_matches_decode": true,
+          "frame_count_matches_container": true,
+          "all_presentation_timestamps_present": true,
+          "original_pts_match_presentation_order": true,
+          "presentation_timestamps_strictly_increasing": true,
+          "presentation_timestamps_match_decoder": true,
+          "all_video_packets_hashed": true
+        },
+        "duration_check": {
+          "ok": true,
+          "expected_seconds": 20.0,
+          "tolerance_seconds": 6.510416666666667e-05,
+          "observed_seconds": {
+            "decoded_video": 20.0,
+            "video_track": 20.0,
+            "container": 20.0
+          },
+          "clock_checks": {
+            "decoded_video": true,
+            "video_track": true,
+            "container": true
+          }
+        }
+      },
+      "same_source": {
+        "ok": true,
+        "same_frame_count": true,
+        "decoded_frames_identical_in_order": true,
+        "decoded_frame_mismatch_count": 0,
+        "first_paired_frame_mismatch_indices": [],
+        "encoded_video_packets_identical_in_order": true,
+        "timing": {
+          "ok": true,
+          "factor": "5",
+          "factor_source": "argument",
+          "observed_factor": "5",
+          "quantization_tolerance_seconds": 0.000390625,
+          "max_frame_time_error_seconds": 0.0,
+          "frame_timing_mismatch_count": 0,
+          "first_frame_timing_mismatch_indices": [],
+          "duration_error_seconds": 0.0,
+          "duration_scales": true
+        }
+      },
+      "packet_alignment": {
+        "ok": true,
+        "compared_packet_count": 480,
+        "order": "demux",
+        "max_time_error_seconds": {
+          "pts": 0.0,
+          "dts": 0.0,
+          "duration": 0.0
+        },
+        "time_tolerance_seconds": 0.000390625,
+        "mismatch_counts": {
+          "data_hash": 0,
+          "pts": 0,
+          "dts": 0,
+          "duration": 0
+        },
+        "first_mismatch_indices": {
+          "data_hash": [],
+          "pts": [],
+          "dts": [],
+          "duration": []
+        }
+      },
+      "acceptance_checks": {
+        "normal_all_frames_unique": true,
+        "normal_duration": true,
+        "slow_all_frames_unique": true,
+        "slow_duration": true,
+        "paired_media": true,
+        "packet_alignment": true
+      }
+    }
+  ]
+}

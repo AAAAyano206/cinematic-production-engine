@@ -59,6 +59,13 @@
       "limitation": "保留同源慢放和同刻四屏，禁止扩片。",
       "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/second/normal.mp4",
       "release": false
+    },
+    "coupled_load": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled",
+      "experiment": "十条神经生成回执与同源媒体验真，保留低机位失败对照",
+      "limitation": "P1 几何和视觉均未放行。",
+      "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/evidence/third.json",
+      "release": false
     }
   }
 ]
