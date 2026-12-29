@@ -276,6 +276,12 @@
         "local": "research/2026/12/29/sensing",
         "summary": "封存两批十四组峰值、力学识别和全部预测曲线哈希",
         "release": false
+      },
+      "冲量新题": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+        "local": "research/2026/12/29/sensing",
+        "summary": "七系统独立冲量验证，约束减少伪加速但仍有回弹和迁移反例",
+        "release": false
       }
     }
   }
