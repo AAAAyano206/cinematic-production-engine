@@ -136,6 +136,12 @@
         "local": "research/2026/12/29/discovery",
         "summary": "自动选题和主动测量完成开发筛查，三代改写后两次回退。待独立盲测，不放行。",
         "release": false
+      },
+      "独立封存": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-discovery",
+        "local": "research/2026/12/29/discovery",
+        "summary": "开发结果与十九臂均已冻结。完整碰撞族与原顶框引擎新题分别评测。暂不放行。",
+        "release": false
       }
     }
   }

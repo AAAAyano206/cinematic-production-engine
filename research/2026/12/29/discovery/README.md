@@ -16,4 +16,6 @@
 
 开发脚本执行顺序是 collect.py、researcher.py、transfer.py。使用 Python、NumPy，单线程计算。原始数据及日志拒绝覆盖，可在临时副本中移去对应输出。涉及顶框时需同级车辆动力学仓和上轮内核，详见[依赖检查](review/ops.md)。无视频、无线上服务、无人为挑选盲题。
 
+[正式验证补充口径](protocol.md) · [封存清单](seal.json) · [独立开发审查](review/method-audit.md)
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-discovery)。执行请使用主仓相对路径。
