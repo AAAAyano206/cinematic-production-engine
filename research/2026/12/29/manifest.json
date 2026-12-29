@@ -215,6 +215,12 @@
       "local": "research/2026/12/29/sensing",
       "summary": "封存十四臂全新压溃盒与液压缓冲题，加入等深清空来源对照",
       "release": false
+    },
+    "第二次锁定": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+      "local": "research/2026/12/29/sensing",
+      "summary": "封存新两族全部五十六组预测和采点决策，暂未计算评价真值",
+      "release": false
     }
   }
 }
