@@ -19,3 +19,5 @@ CPU 演示从受限中文输入规划预演，真实镜头使用单独编写的�
 [四秒轮端与顶载 · Field](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　三条同期干预和一条末步探索片核验。保留同源慢放和同刻四屏，禁止扩片。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/second/normal.mp4)。P1 退回，跨模板待验证。
 
 [四秒轮端与顶载 · Load](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　十条神经生成回执与同源媒体验真，保留低机位失败对照。P1 几何和视觉均未放行。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/evidence/third.json)。P1 退回，跨模板待验证。
+
+[四秒轮端与顶载 · Pressure](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　四批 H3 同源媒体、十二次生成回执与四秒放映包。已留失败样例，不扩片。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/main/normal.mp4)。P1 退回，跨模板待验证。

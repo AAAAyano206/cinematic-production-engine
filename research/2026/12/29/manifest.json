@@ -65,5 +65,12 @@
     "limitation": "P1 几何和视觉均未放行。",
     "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/evidence/third.json",
     "release": false
+  },
+  "coupled_pressure": {
+    "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled",
+    "experiment": "四批 H3 同源媒体、十二次生成回执与四秒放映包",
+    "limitation": "已留失败样例，不扩片。",
+    "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/main/normal.mp4",
+    "release": false
   }
 }
