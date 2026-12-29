@@ -17,5 +17,11 @@
   "media": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-refit/shot/wide",
   "film_sha256": "28a6c46193bd80cfdaa3dc2cb378b8bb684fe81b6bc80b2366d4636700ffff3c",
   "stage": "P1",
-  "passed": false
+  "passed": false,
+  "register": {
+    "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-register",
+    "experiment": "登记双工位 12 条四秒主片和同步慢放，按输入状态和机位校验组别",
+    "limitation": "两轮共 708 卡秒。静音物理实验，全片制作暂停。",
+    "release": false
+  }
 }
