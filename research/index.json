@@ -326,6 +326,12 @@
         "local": "research/2026/12/29/events",
         "summary": "封存两批未知系统的事件预测、表达式档案与原始轨迹摘要，尚未生成评价真值",
         "release": false
+      },
+      "首轮盲验": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+        "local": "research/2026/12/29/events",
+        "summary": "磁势阱与松弛拉索的再接触漏报从35降至4，三代严格通过11、0、0格，拒绝晋级",
+        "release": false
       }
     }
   }
