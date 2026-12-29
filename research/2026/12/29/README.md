@@ -1,5 +1,7 @@
 # 导演、机位与输出 · 12 月 29 日
 
+[四秒顶框标定的程序继承](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-recursion)　第四代 25/32 题误差在 1 mm 内，固定回归 29/32。递归改进未获支持，P1 不放行。 [专项复核](recursion/) 从训练误差生成修正项，写盘后由下一代加载。第三代因最差题恶化被拒，第四代退回第二代重开。清空系数后仅移植候选库，未见连续收益。
+
 [实测](summary.md) · [决策](decisions.md) · [接力](next.md) · [输入与版本](manifest.json) · [跨仓记录](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026/12/29)
 
 CPU 演示从受限中文输入规划预演，真实镜头使用单独编写的连续摄影机。构图通过只覆盖规则内样例，双车挤压位置被挡。

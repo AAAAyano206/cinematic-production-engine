@@ -1,5 +1,7 @@
 # 电影制作引擎
 
+[四秒顶框标定的程序继承](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-recursion)　第四代 25/32 题误差在 1 mm 内，固定回归 29/32。递归改进未获支持，P1 不放行。 [专项复核](research/2026/12/29/recursion/) 从训练误差生成修正项，写盘后由下一代加载。第三代因最差题恶化被拒，第四代退回第二代重开。清空系数后仅移植候选库，未见连续收益。
+
 **规划单镜头和映射帧时钟。** [五引擎四秒预演与实跑记录](https://github.com/AAAAyano206/epic-scene-replication/tree/main/contracts) · [宽机位画面](https://github.com/AAAAyano206/epic-scene-replication/blob/main/contracts/evidence/wide/preview.mp4)
 
 ## 架构

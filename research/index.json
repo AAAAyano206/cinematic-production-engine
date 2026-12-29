@@ -73,6 +73,12 @@
       "limitation": "已留失败样例，不扩片。",
       "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/main/normal.mp4",
       "release": false
+    },
+    "recursion": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-recursion",
+      "local": "research/2026/12/29/recursion",
+      "result": "从训练误差生成修正项，写盘后由下一代加载。第三代因最差题恶化被拒，第四代退回第二代重开。清空系数后仅移植候选库，未见连续收益。",
+      "release": false
     }
   }
 ]
