@@ -276,3 +276,434 @@ footer { margin: 0; padding-inline: 2px; }
   th, td { padding-inline: 4px; }
 }
 """
+
+SCRIPT = """
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("audit-data").textContent);
+const arms = [
+  { id: "truth", label: "仿真参考", short: "仿真参考", color: "#142d47", dash: [] },
+  { id: "second", label: "第二代", short: "第二代", color: "#086d72", dash: [9, 4] },
+  { id: "third", label: "第三代", short: "第三代", color: "#7042a6", dash: [2, 4] },
+  { id: "cut", label: "切断项继承（cut）", short: "cut", color: "#aa480f", dash: [12, 4, 3, 4] },
+];
+const channels = {
+  q: { scale: 1000, size: data.steps + 1 },
+  v: { scale: 1, size: data.steps + 1 },
+  f: { scale: 0.001, size: data.steps },
+};
+const systems = [...new Set(data.groups.map(group => group.system))];
+const batches = [...new Set(data.groups.map(group => group.batch))];
+const systemSelect = byId("system");
+const batchSelect = byId("batch");
+const sampleSelect = byId("sample");
+const cursor = byId("cursor");
+const cache = new WeakMap();
+const armInputs = new Map();
+const readoutCells = new Map();
+const charts = Object.keys(channels).map(id => ({ id, canvas: byId("chart-" + id) }));
+const timeMs = step => step * 1000 / data.hz;
+const decimal = (value, places = 2) => value.toFixed(places).replace(/^-0(?=\\.0+$)/, "0");
+const eventMs = step => step === null ? "未观察" : decimal(timeMs(step));
+const lastStep = data.steps;
+const state = { group: null, sample: null, traces: null, step: 0, low: 0, high: lastStep };
+let pendingPaint = 0;
+
+function make(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content !== undefined) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function setOptions(select, items) {
+  select.replaceChildren(...items.map(([value, label]) => new Option(label, value)));
+}
+
+function material(index) {
+  return index < 64 ? "基础工况" : "材料外推";
+}
+
+function eventDisagreement(sample, id) {
+  const expected = sample.events.truth.recontact;
+  const actual = sample.events[id].recontact;
+  if (expected !== null && actual === null) return "漏报";
+  if (expected === null && actual !== null) return "误报";
+  return "";
+}
+
+function sampleLabel(sample) {
+  const mismatch = eventDisagreement(sample, "second");
+  const expected = sample.events.truth.recontact;
+  const actual = sample.events.second.recontact;
+  let note = mismatch ? "二代" + mismatch : "参考未再接触";
+  if (!mismatch && expected !== null) {
+    note = actual === expected ? "二代时刻吻合" : "二代偏差 " + decimal(timeMs(Math.abs(actual - expected))) + " ms";
+  }
+  return "#" + sample.index + " · " + material(sample.index) + " · " + note;
+}
+
+function chooseDefault(samples) {
+  return samples.reduce((candidate, sample) => {
+    const error = item => {
+      if (eventDisagreement(item, "second")) return lastStep;
+      const { truth, second } = item.events;
+      return Math.abs((truth.recontact ?? 0) - (second.recontact ?? 0));
+    };
+    return error(sample) > error(candidate) ? sample : candidate;
+  });
+}
+
+function decode(sample) {
+  if (cache.has(sample)) return cache.get(sample);
+  const raw = atob(sample.trace);
+  const bytes = Uint8Array.from(raw, character => character.charCodeAt(0));
+  const view = new DataView(bytes.buffer);
+  let offset = 0;
+  const traces = Object.fromEntries(arms.map(({ id }) => [
+    id,
+    Object.fromEntries(Object.entries(channels).map(([key, { size }]) => {
+      const series = new Float64Array(size);
+      for (let index = 0; index < size; index++, offset += 8) series[index] = view.getFloat64(offset, true);
+      return [key, series];
+    })),
+  ]));
+  if (offset !== view.byteLength) throw new Error("Invalid trajectory length");
+  cache.set(sample, traces);
+  return traces;
+}
+
+function activeArms() {
+  return arms.filter(arm => armInputs.get(arm.id).checked);
+}
+
+function appendRow(body, arm, values) {
+  const row = body.insertRow();
+  const title = make("th");
+  title.scope = "row";
+  title.append(make("span", "", "swatch " + arm.id), arm.short);
+  row.append(title);
+  return values.map(value => {
+    const cell = row.insertCell();
+    cell.textContent = value;
+    return cell;
+  });
+}
+
+function makeTrack(arm) {
+  const track = make("div", undefined, "track");
+  const canvas = make("canvas");
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", arm.label + "的第二段接触区间");
+  track.append(make("span", arm.short), canvas);
+  canvas.addEventListener("click", event => scrub(event, canvas, 0, 0));
+  return { track, canvas };
+}
+
+const tracks = new Map(arms.map(arm => [arm.id, makeTrack(arm)]));
+
+function renderRows() {
+  const readout = byId("readout");
+  const eventBody = byId("events");
+  const scores = byId("scores");
+  const tracksBody = byId("tracks");
+  const group = state.group;
+  const sample = state.sample;
+  const condition = sample.index < 64 ? 0 : 1;
+  readout.replaceChildren();
+  eventBody.replaceChildren();
+  scores.replaceChildren();
+  tracksBody.replaceChildren();
+  byId("score-context").textContent = group.system + " · 第 " + group.batch + " 批 · " +
+    material(sample.index) + " · 4,800 Hz · 整组 64 题";
+  for (const arm of activeArms()) {
+    const readoutEvent = sample.events[arm.id];
+    readoutCells.set(arm.id, appendRow(readout, arm, ["", "", ""]));
+    const mismatch = eventDisagreement(sample, arm.id);
+    const recontact = eventMs(readoutEvent.recontact) + (mismatch ? " · " + mismatch : "");
+    const impulse = readoutEvent.impulse === null ? "—" : decimal(readoutEvent.impulse);
+    const cells = appendRow(eventBody, arm, [
+      eventMs(readoutEvent.unload), eventMs(readoutEvent.separation),
+      readoutEvent.rebound === null ? "—" : decimal(readoutEvent.rebound),
+      recontact, impulse + (readoutEvent.censored ? " · 截尾" : ""),
+    ]);
+    if (mismatch) cells[3].className = "flag";
+    const label = eventMs(readoutEvent.recontact) +
+      (readoutEvent.censored ? "，观测窗末仍在接触" : readoutEvent.end === null ? "" : "，结束于 " + eventMs(readoutEvent.end) + " ms");
+    tracks.get(arm.id).canvas.setAttribute("aria-label", arm.label + "再接触 " + label);
+    tracksBody.append(tracks.get(arm.id).track);
+  }
+  for (const arm of arms.slice(1)) {
+    const value = group.scores[arm.id][condition];
+    appendRow(scores, arm, [decimal(value.peak, 6), decimal(value.event, 6), value.miss, value.falseAlarm]);
+  }
+  byId("focus").disabled = activeArms().every(arm => sample.events[arm.id].recontact === null);
+}
+
+function setStep(step) {
+  state.step = Math.max(state.low, Math.min(state.high, Math.round(step)));
+  cursor.value = state.step;
+  const label = decimal(timeMs(state.step)) + " ms";
+  byId("time").textContent = label;
+  cursor.setAttribute("aria-valuetext", label);
+  for (const arm of activeArms()) {
+    const points = state.traces[arm.id];
+    const cells = readoutCells.get(arm.id);
+    Object.entries(channels).forEach(([id, config], index) => {
+      const value = points[id][state.step];
+      cells[index].textContent = value === undefined ? "—" : decimal(value * config.scale, 3);
+    });
+  }
+  queuePaint();
+}
+
+function setWindow(low, high, step) {
+  state.low = low;
+  state.high = high;
+  cursor.min = low;
+  cursor.max = high;
+  byId("time-start").textContent = decimal(timeMs(low), 1);
+  byId("time-end").textContent = decimal(timeMs(high), 1);
+  byId("reset").disabled = low === 0 && high === lastStep;
+  setStep(step);
+}
+
+function currentSample() {
+  state.sample = state.group.samples.find(sample => sample.index === Number(sampleSelect.value));
+  state.traces = decode(state.sample);
+  byId("query").textContent = "刚度倍率 " + decimal(state.sample.query[0], 3) +
+    " · 阻尼倍率 " + decimal(state.sample.query[1], 3) +
+    " · 激励 " + decimal(state.sample.query[2], 3);
+  renderRows();
+  const { truth, second, third, cut } = state.sample.events;
+  setWindow(0, lastStep, truth.recontact ?? second.recontact ?? third.recontact ?? cut.recontact ?? truth.separation ?? 0);
+}
+
+function currentGroup() {
+  state.group = data.groups.find(group => group.system === systemSelect.value && group.batch === Number(batchSelect.value));
+  setOptions(sampleSelect, state.group.samples.map(sample => [sample.index, sampleLabel(sample)]));
+  sampleSelect.value = chooseDefault(state.group.samples).index;
+  currentSample();
+}
+
+function scrub(event, canvas, left, right) {
+  const box = canvas.getBoundingClientRect();
+  const fraction = (event.clientX - box.left - left) / (box.width - left - right);
+  setStep(state.low + fraction * (state.high - state.low));
+}
+
+function canvasContext(canvas) {
+  const { width, height } = canvas.getBoundingClientRect();
+  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  if (width === 0 || height === 0) return null;
+  const pixelsWide = Math.round(width * ratio);
+  const pixelsHigh = Math.round(height * ratio);
+  if (canvas.width !== pixelsWide) canvas.width = pixelsWide;
+  if (canvas.height !== pixelsHigh) canvas.height = pixelsHigh;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(pixelsWide / width, 0, 0, pixelsHigh / height, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  return { ctx, width, height };
+}
+
+function stroke(ctx, x1, y1, x2, y2, color, width = 1, dash = []) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dash);
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function xCoordinate(step, left, width) {
+  return left + (step - state.low) / (state.high - state.low) * width;
+}
+
+function paintTrack(arm) {
+  const canvas = tracks.get(arm.id).canvas;
+  const context = canvasContext(canvas);
+  if (!context) return;
+  const { ctx, width, height } = context;
+  const interval = state.sample.events[arm.id];
+  const start = interval.recontact;
+  const end = interval.end ?? lastStep;
+  const x = step => xCoordinate(step, 1, width - 2);
+  const y = height / 2;
+  ctx.fillStyle = "#eef3f6";
+  ctx.fillRect(0, 0, width, height);
+  ctx.save();
+  if (start !== null && start <= state.high && end >= state.low) {
+    stroke(ctx, x(Math.max(state.low, start)), y, x(Math.min(state.high, end)), y, arm.color, 8);
+    if (start >= state.low) {
+      stroke(ctx, x(start), 4, x(start), height - 4, arm.color, 2);
+    }
+    if (interval.censored && end <= state.high) {
+      ctx.beginPath();
+      ctx.arc(width - 6, y, 4, 0, 2 * Math.PI);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.strokeStyle = arm.color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+  stroke(ctx, x(state.step), 0, x(state.step), height, "#577083", 1, [3, 2]);
+}
+
+function tickStep(span, subdivisions) {
+  const ideal = span / subdivisions;
+  const base = 10 ** Math.floor(Math.log10(ideal));
+  return [1, 2, 2.5, 5, 10].map(value => value * base).find(value => value >= ideal);
+}
+
+function paintChart(chart) {
+  const context = canvasContext(chart.canvas);
+  if (!context) return;
+  const { ctx, width, height } = context;
+  const armList = activeArms();
+  const { scale } = channels[chart.id];
+  const left = 52, right = 12, top = 9, bottom = 34;
+  const plotWidth = width - left - right, plotHeight = height - top - bottom;
+  const x = step => xCoordinate(step, left, plotWidth);
+  let low = 0, high = 0;
+  for (const { id } of armList) {
+    const points = state.traces[id][chart.id];
+    for (let step = state.low; step <= state.high && step < points.length; step++) {
+      const value = points[step] * scale;
+      low = Math.min(low, value);
+      high = Math.max(high, value);
+    }
+  }
+  const increment = tickStep(high - low || 1, 4);
+  low = Math.floor(low / increment) * increment;
+  high = Math.max(increment, Math.ceil(high / increment) * increment);
+  const y = value => top + (high - value) / (high - low) * plotHeight;
+  const axisFont = "11px system-ui, sans-serif";
+  ctx.font = axisFont;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#465c70";
+  const places = Math.max(0, Math.ceil(-Math.log10(increment)) + (String(increment).includes("25") ? 1 : 0));
+  for (let tick = 0; tick <= Math.round((high - low) / increment); tick++) {
+    let value = low + tick * increment;
+    if (Math.abs(value) < increment * 1e-8) value = 0;
+    stroke(ctx, left, y(value), width - right, y(value), value === 0 ? "#8195a7" : "#e6edf2");
+    ctx.fillText(decimal(value, places), left - 7, y(value));
+  }
+  const tickWidth = tickStep(timeMs(state.high - state.low), width < 460 ? 4 : 6);
+  ctx.textAlign = "center";
+  const timePlaces = Math.max(0, Math.ceil(-Math.log10(tickWidth)) + (String(tickWidth).includes("25") ? 1 : 0));
+  for (let tick = Math.ceil(timeMs(state.low) / tickWidth); tick * tickWidth <= timeMs(state.high); tick++) {
+    const time = tick * tickWidth;
+    const pos = x(time * data.hz / 1000);
+    stroke(ctx, pos, top, pos, top + plotHeight, "#e6edf2");
+    ctx.fillText(decimal(time, timePlaces), pos, height - 21);
+  }
+  ctx.fillText("时间（ms）", left + plotWidth / 2, height - 6);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(left, top, plotWidth, plotHeight);
+  ctx.clip();
+  for (const arm of armList) {
+    const points = state.traces[arm.id][chart.id];
+    ctx.strokeStyle = arm.color;
+    ctx.lineWidth = arm.id === "truth" ? 2.4 : 1.7;
+    ctx.setLineDash(arm.dash);
+    ctx.beginPath();
+    const end = Math.min(state.high, points.length - 1);
+    for (let step = state.low; step <= end; step++) {
+      if (step === state.low) ctx.moveTo(x(step), y(points[step] * scale));
+      else ctx.lineTo(x(step), y(points[step] * scale));
+    }
+    ctx.stroke();
+  }
+  for (const arm of armList) {
+    const step = state.sample.events[arm.id].recontact;
+    if (step === null || step < state.low || step > state.high) continue;
+    const value = state.traces[arm.id][chart.id][step];
+    if (value === undefined) continue;
+    ctx.beginPath();
+    ctx.arc(x(step), y(value * scale), 3.4, 0, 2 * Math.PI);
+    ctx.fillStyle = arm.color;
+    ctx.fill();
+  }
+  stroke(ctx, x(state.step), top, x(state.step), top + plotHeight, "#60768b", 1, [4, 3]);
+  ctx.restore();
+}
+
+function queuePaint() {
+  if (pendingPaint) return;
+  pendingPaint = requestAnimationFrame(() => {
+    pendingPaint = 0;
+    if (!state.traces) return;
+    activeArms().forEach(paintTrack);
+    charts.forEach(paintChart);
+  });
+}
+
+for (const arm of arms) {
+  const input = make("input");
+  input.type = "checkbox";
+  input.checked = true;
+  armInputs.set(arm.id, input);
+  const label = make("label");
+  label.append(input, make("span", "", "swatch " + arm.id), arm.label);
+  byId("arms").append(label);
+  input.addEventListener("change", () => {
+    if (!activeArms().length) input.checked = true;
+    renderRows();
+    setStep(state.step);
+  });
+}
+for (const chart of charts) {
+  chart.canvas.addEventListener("click", event => scrub(event, chart.canvas, 52, 12));
+}
+const sizeObserver = new ResizeObserver(queuePaint);
+charts.forEach(chart => sizeObserver.observe(chart.canvas));
+tracks.forEach(({ canvas }) => sizeObserver.observe(canvas));
+setOptions(systemSelect, systems.map(value => [value, value]));
+setOptions(batchSelect, batches.map(value => [value, "第 " + value + " 批"]));
+systemSelect.addEventListener("change", currentGroup);
+batchSelect.addEventListener("change", currentGroup);
+sampleSelect.addEventListener("change", currentSample);
+cursor.addEventListener("input", () => setStep(Number(cursor.value)));
+byId("focus").addEventListener("click", () => {
+  const onsets = activeArms().map(arm => state.sample.events[arm.id].recontact).filter(step => step !== null);
+  if (!onsets.length) return;
+  const before = Math.round(data.hz * 0.015);
+  const after = Math.round(data.hz * 0.035);
+  setWindow(Math.max(0, Math.min(...onsets) - before), Math.min(lastStep, Math.max(...onsets) + after), Math.min(...onsets));
+});
+byId("reset").addEventListener("click", () => setWindow(0, lastStep, state.step));
+for (const arm of ["second", "third"]) {
+  byId("strict-" + arm).textContent = data.strict[arm] + " / " + data.cells;
+}
+const sampleCount = data.groups.reduce((total, group) => total + group.samples.length, 0);
+byId("coverage").textContent = sampleCount + " 条导出审查样本 · 4,800 Hz · 每条 320 ms";
+currentGroup();
+"""
+
+
+def csp_hash(block):
+    return b64encode(sha256(block.encode("utf-8")).digest()).decode("ascii")
+
+
+def main():
+    serialized = json.dumps(payload(), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    for character in "<>&\u2028\u2029":
+        serialized = serialized.replace(character, f"\\u{ord(character):04x}")
+    document = (
+        HTML.replace("__STYLE__", STYLE)
+        .replace("__SCRIPT__", SCRIPT)
+        .replace("__STYLE_HASH__", csp_hash(STYLE))
+        .replace("__SCRIPT_HASH__", csp_hash(SCRIPT))
+        .replace("__DATA__", serialized)
+    )
+    (RESULTS / "viewer.html").write_text(document, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
