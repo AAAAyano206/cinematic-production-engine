@@ -282,6 +282,12 @@
         "local": "research/2026/12/29/sensing",
         "summary": "七系统独立冲量验证，约束减少伪加速但仍有回弹和迁移反例",
         "release": false
+      },
+      "独立判决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+        "local": "research/2026/12/29/sensing",
+        "summary": "四次独立验证未通过，保留原基准，公布压溃盒反例、回放和方法上限",
+        "release": false
       }
     }
   }
