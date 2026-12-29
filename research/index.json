@@ -110,6 +110,12 @@
         "local": "research/2026/12/29/method",
         "summary": "亲代链八格逐代改善，三格胜全部对照。失败记录错配使四格外推退步，但反转判断不影响部署。L4 未过，P1 未放行。",
         "release": false
+      },
+      "条件程序": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-method",
+        "local": "research/2026/12/29/method",
+        "summary": "自动生成条件分支后，外推均值改善但常规材料退步。禁用域继承只改变 13 题。开发未通过，第三次盲测未开启。",
+        "release": false
       }
     }
   }
