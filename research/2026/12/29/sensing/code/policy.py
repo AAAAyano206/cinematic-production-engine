@@ -89,11 +89,12 @@ def estimate(program,x,y,s,q):
             trials.append((loo.mean()+.08*loo.max(),y.mean()+C[n:]@w))
     return min(trials,key=lambda a:a[0])[1]
 
-def predict(program,x,y,s,q):
+def predict(program,x,y,s,q,shuffle=False):
     # Compare local and transferred models on held support rows only.
     # Stress folds mimic normal and material-edge queries separately.
     local=estimate(None,x,y,None,q)
-    transferred=estimate(program,x,y,s,q)
+    def fold(channel):return [np.roll(c,7,axis=0)for c in channel] if shuffle else channel
+    transferred=estimate(program,x,y,fold(s),q)
     folds=[np.arange(i,len(x),4) for i in range(4)]
     for j in (0,1):
         order=x[:,j].argsort()
@@ -103,7 +104,7 @@ def predict(program,x,y,s,q):
         train=np.ones(len(x),bool)
         train[test]=False
         v=estimate(None,x[train],y[train],None,x[test])
-        w=estimate(program,x[train],y[train],[a[train]for a in s],x[test])
+        w=estimate(program,x[train],y[train],fold([a[train]for a in s]),x[test])
         a,b=abs(v-y[test]),abs(w-y[test])
         gains.append([(a.mean()-b.mean())/(a.mean()+1e-10),
                       (a.max()-b.max())/(a.max()+1e-10)])
@@ -134,4 +135,4 @@ def execute(program,x,data,pair,q,mode):
     if mode in ('fixed','classic'):
         fn=baselines.predict if mode=='fixed' else baselines.strong
         return dict(guard=fn(x,y,q))
-    return predict(program,x,y,sensors(pair,data,mode),q)
+    return predict(program,x,y,sensors(pair,data,'full' if mode=='shuffle' else mode),q,mode=='shuffle')
