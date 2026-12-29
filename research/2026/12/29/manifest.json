@@ -288,5 +288,13 @@
       "summary": "四次独立验证未通过，保留原基准，公布压溃盒反例、回放和方法上限",
       "release": false
     }
+  },
+  "events": {
+    "预登记": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+      "local": "research/2026/12/29/events",
+      "summary": "预登记全新系统事件盲测，旧七族末轮预测和冲量回归重放一致",
+      "release": false
+    }
   }
 }
