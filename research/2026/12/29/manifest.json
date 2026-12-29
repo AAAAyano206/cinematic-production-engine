@@ -179,6 +179,12 @@
       "local": "research/2026/12/29/sensing",
       "summary": "研究程序两轮未通过，发现观测空读，登记双通道反事实检验",
       "release": false
+    },
+    "双通道": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+      "local": "research/2026/12/29/sensing",
+      "summary": "双通道反事实确认输入有作用，两轮均未通过开发验收",
+      "release": false
     }
   }
 }
