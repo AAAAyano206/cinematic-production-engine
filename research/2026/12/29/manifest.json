@@ -373,6 +373,12 @@
       "local": "research/2026/12/29/events",
       "summary": "六系统交叉复测，记忆法换题后漏报28次，三组均无连续晋级，保留全部反例与干预",
       "release": false
+    },
+    "三组独立否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+      "local": "research/2026/12/29/events",
+      "summary": "三组新机制均未获连续继承优势，实测跨系统退步和逐格选优上限，冻结三路，L4未通过",
+      "release": false
     }
   }
 }
