@@ -197,6 +197,12 @@
       "local": "research/2026/12/29/sensing",
       "summary": "两批新题所有预测先行锁定，尚未生成评价真值",
       "release": false
+    },
+    "首次盲验": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+      "local": "research/2026/12/29/sensing",
+      "summary": "三十臂独立新题两条路线均未通过，采点负迁移与拟合收益方向不同",
+      "release": false
     }
   }
 }
