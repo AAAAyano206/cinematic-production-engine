@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "batch": 1,
+      "hash": "48c01ddc4ebe13c19c57c9e5591cbb7eb45dd54f15dd926143a2bcf1a89bca88",
+      "cell": "base",
+      "replay": 832,
+      "max_abs_mm": 0.0,
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "batch": 1,
+      "hash": "48c01ddc4ebe13c19c57c9e5591cbb7eb45dd54f15dd926143a2bcf1a89bca88",
+      "cell": "clock",
+      "replay": 832,
+      "max_abs_mm": 0.0,
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "batch": 1,
+      "hash": "48c01ddc4ebe13c19c57c9e5591cbb7eb45dd54f15dd926143a2bcf1a89bca88",
+      "cell": "material",
+      "replay": 832,
+      "max_abs_mm": 0.0,
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "batch": 1,
+      "hash": "48c01ddc4ebe13c19c57c9e5591cbb7eb45dd54f15dd926143a2bcf1a89bca88",
+      "cell": "both",
+      "replay": 832,
+      "max_abs_mm": 0.0,
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "batch": 2,
+      "hash": "34cf0f4937fe9c97ff4690ee88f3da6201d5b98c875e6784753a8bad66f36afc",
+      "cell": "base",
+      "replay": 832,
+      "max_abs_mm": 0.0,
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "batch": 2,
+      "hash": "34cf0f4937fe9c97ff4690ee88f3da6201d5b98c875e6784753a8bad66f36afc",
+      "cell": "clock",
+      "replay": 832,
+      "max_abs_mm": 0.0,
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "batch": 2,
+      "hash": "34cf0f4937fe9c97ff4690ee88f3da6201d5b98c875e6784753a8bad66f36afc",
+      "cell": "material",
+      "replay": 832,
+      "max_abs_mm": 0.0,
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "batch": 2,
+      "hash": "34cf0f4937fe9c97ff4690ee88f3da6201d5b98c875e6784753a8bad66f36afc",
+      "cell": "both",
+      "replay": 832,
+      "max_abs_mm": 0.0,
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "seconds": 115.21016404195689
+}
