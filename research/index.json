@@ -204,6 +204,12 @@
         "local": "research/2026/12/29/sensing",
         "summary": "三十臂独立新题两条路线均未通过，采点负迁移与拟合收益方向不同",
         "release": false
+      },
+      "分段继承": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+        "local": "research/2026/12/29/sensing",
+        "summary": "分开学习采点与拟合决策，整族留一未胜切断，补齐顶框全部子步",
+        "release": false
       }
     }
   }
