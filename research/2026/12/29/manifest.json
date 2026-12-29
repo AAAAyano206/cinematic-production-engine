@@ -44,5 +44,12 @@
     "limitation": "持续滑行可留在片尾，不把补齐参考时长当作生成帧率提升。",
     "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/timing.json",
     "release": false
+  },
+  "coupled_joint": {
+    "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled",
+    "experiment": "四条 H3 作业生成回执与同源慢放校验",
+    "limitation": "四片含基准的盲审均退回，Joint 另审。",
+    "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/review/blind.md",
+    "release": false
   }
 }
