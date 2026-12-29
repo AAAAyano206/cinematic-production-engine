@@ -121,17 +121,24 @@ def inspect_pair(task, name, model, frames, excitation, hz, step, factor):
 
     close(state.q - state.v * dt, previous_state.q, 1e-14)
     gamma_inferred = None
+    delta_inferred = None
     if task == "gamma" and previous_state.q > 0.0 and state.previous_force > 0.0:
         previous_p = state.q - state.v * dt
         previous_memory = (138000.0 * previous_p - state.previous_force / A) / 66000.0
         gamma_inferred = update_from_visible(task, previous_state, previous_memory, dt)
         close(gamma_inferred, memory, 1e-13)
         assert not math.isclose(gamma_inferred, alternative, rel_tol=1e-10, abs_tol=1e-13)
+    if task == "delta" and previous_state.q < 0.0:
+        previous_opening = -math.expm1(previous_state.q / 0.012)
+        previous_memory = (state.v - previous_state.v) / (64.0 * dt * previous_opening)
+        delta_inferred = previous_memory * math.exp(-dt / 0.42)
+        close(delta_inferred, memory, 1e-12)
 
     return dict(
         task=task, anchor=name, hz=hz, step=step, t_ms=step * dt * 1000,
         shared_runner_input=state.runner_input(step, round(DURATION * hz), excitation),
         previous_q=previous_state.q, gamma_memory_inferred_from_previous_force=gamma_inferred,
+        delta_memory_inferred_with_previous_velocity=delta_inferred,
         memory=[memory, alternative], front_N=[nominal[0], intervention[0]],
         return_N=[nominal[1], intervention[1]], next_v_m_s=[nominal[2], intervention[2]],
         delta_front_N=front_diff, delta_return_N=pull_diff, delta_v_m_s=velocity_diff,
