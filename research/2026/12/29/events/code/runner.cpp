@@ -28,6 +28,8 @@ extern "C" int integrate(int count, const double *x, const double *code,
      case 5:w=std::sin(a*r[3]);break;
      case 6:w=std::cos(a*r[3]);break;
      case 7:w=std::max(0.,r[3]-a);break;
+     case 8:w=a>r[3]?1.:0.;break;
+     case 9:w=a<r[3]?1.:0.;break;
      default:return -1;
     }
     w=std::clamp(w,-1.e5,1.e5);

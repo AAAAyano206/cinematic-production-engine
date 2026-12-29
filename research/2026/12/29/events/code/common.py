@@ -28,7 +28,7 @@ def pack(program):
             if t in memo:return memo[t]
             op,a,b,k=t
             l=compile(a);r=compile(b)
-            ensure(0<=op<=7 and sizes[i]<500,'invalid syntax')
+            ensure(0<=op<=9 and sizes[i]<500,'invalid syntax')
             table[i,sizes[i],:4]=[op,l,r,k]
             memo[t]=int(sizes[i])+10
             sizes[i]+=1

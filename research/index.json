@@ -302,6 +302,12 @@
         "local": "research/2026/12/29/events",
         "summary": "开环求解复现逐段保护锁死反例，保留首次开发程序和对照",
         "release": false
+      },
+      "联合干预": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+        "local": "research/2026/12/29/events",
+        "summary": "识别零响应边界并测试联合替换，开发限幅消失但仍误拒更新",
+        "release": false
       }
     }
   }

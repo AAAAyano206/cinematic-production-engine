@@ -6,7 +6,7 @@ from copy import deepcopy
 # Expression leaves: 1, position, velocity, material coordinates, excitation,
 # elapsed time, running maximum, impulse up to but excluding this step, previous load.
 NAMES=['one','q','v','s','d','e','t','maxq','J','prev']
-OPS=['id','mul','abs','root','above','sin','cos','below']
+OPS=['id','mul','abs','root','above','sin','cos','below','on','off']
 def node(op,a,b=0,k=0.):return (op,a,b,float(k))
 
 def compute(expr,X):
@@ -20,6 +20,8 @@ def compute(expr,X):
     elif op==5:z=np.sin(u*k)
     elif op==6:z=np.cos(u*k)
     elif op==7:z=np.maximum(0,k-u)
+    elif op==8:z=(u>k).astype(float)
+    elif op==9:z=(u<k).astype(float)
     else:raise ValueError(op)
     return np.clip(z,-1e5,1e5)
 
@@ -41,10 +43,28 @@ def rows(x,s):
         out.append((X,np.column_stack([acc[i,k],f[i,k]])))
     return out
 
+def boundary(X,y):
+    # Infer an exact zero-response region and its separating feature, if one exists.
+    active=np.max(abs(y),axis=1)>1.e-9
+    if active.sum()<8 or (~active).sum()<8:return None
+    trials=[]
+    for j in range(1,X.shape[1]):
+        lo=X[active,j];hi=X[~active,j]
+        for op,left,right in ((8,hi.max(),lo.min()),(9,lo.max(),hi.min())):
+            if left<right:
+                trials.append(((right-left)/(np.ptp(X[:,j])+1.e-10),node(op,j,k=(left+right)*.5)))
+    return max(trials)[1] if trials else None
+
 def regress(data,terms,prune):
     X,y=data
     terms=list(dict.fromkeys(terms))
     if len(y)<12:return dict(terms=[0],weights=[[0.,0.]],fit=0.)
+    trigger=boundary(X,y)
+    if trigger:
+        # Apply the discovered discontinuity to the ENTIRE acceleration and load law.
+        terms=[t if isinstance(t,tuple)and t[0]==1 and t[1]==trigger else node(1,trigger,t)
+               for t in terms]
+        terms=list(dict.fromkeys(terms))
     B=np.column_stack([compute(t,X) for t in terms])
     scale=np.sqrt(np.mean(B**2,0))+1e-9
     B/=scale
@@ -60,7 +80,7 @@ def regress(data,terms,prune):
         if len(idx)==len(keep):break
         keep=keep[idx]
     residual=y-A@w
-    return dict(terms=[terms[j]for j in keep],weights=(w/scale[keep,None]).tolist(),
+    return dict(trigger=trigger,terms=[terms[j]for j in keep],weights=(w/scale[keep,None]).tolist(),
                 fit=float(np.linalg.norm(residual)/(np.linalg.norm(y)+1.e-9)))
 
 def features(data,prior):
@@ -177,10 +197,20 @@ def research(x,s):
                     np.all(np.array(v['miss'])<=current['miss']) and v['tail']<=current['tail']*1.01)
             actions.append(dict(phase=j,test=v,accepted=bool(active)))
             if active:accepted=test;current=v
+        # Test the coupled counterfactual. It may bypass a sequence of harmful intermediates.
+        # Select among all joint trials on held support only; account for every attempt.
+        old_joint=current
+        for intervention in trials:
+            val=intervention['validation']
+            improves=(val['loss']<current['loss'] and val['bad']==0 and
+                      (current['bad']>0 or (np.all(np.array(val['miss'])<=current['miss'])
+                      and val['tail']<=current['tail']*1.01)))
+            if improves:accepted=intervention['program'];current=val
+        joint=current is not old_joint
         focus=int(np.argmax(metrics_target(current)))
         return dict(mode=mode,prior=old,editor=grammar,candidates=trials,slot=best['slot'],
                     raw=best['program'],actions=actions,guarded=accepted,result=current,
-                    focus=focus,rewritten=rewrite(trials,focus))
+                    joint=joint,focus=focus,rewritten=rewrite(trials,focus))
     log={}
     first=cycle(base,INITIAL,1,'first')
     log['first']=first
