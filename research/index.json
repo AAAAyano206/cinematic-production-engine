@@ -31,6 +31,13 @@
       "limitation": "七组单片、两组四屏均保留正慢放，媒体核验通过与视觉验收分开。",
       "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/cosmos.json",
       "release": false
+    },
+    "reframe_h3": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe",
+      "experiment": "公开同步切换与固定源时刻审片页面",
+      "limitation": "H3 原输出 107 帧，保留全部静音输出，另交前 96 帧及逐包五倍慢放。",
+      "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/trace/h3.json",
+      "release": false
     }
   }
 ]
