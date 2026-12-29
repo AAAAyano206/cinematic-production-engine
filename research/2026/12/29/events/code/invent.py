@@ -88,6 +88,7 @@ def features(data,prior):
     if len(y)<12:return [1,2,3],[(1,.1)],[1.]
     A=np.column_stack([compute(t,X)for t in prior['terms']])
     err=y-A@prior['weights']
+    err[:,0]-=prior.get('reaction',0.)*y[:,1]
     e=err[:,0]/(np.std(y[:,0])+1)+err[:,1]/(np.std(y[:,1])+1)
     # Look for slopes and changepoints against the residual, not against test labels.
     ranks=[];knots=[]
@@ -260,5 +261,13 @@ def research(x,s):
     # Each round starts afresh. Select by validation only; no feedback between rounds.
     isolated=[cycle(base,INITIAL,g,'restart-clean') for g in (4,5,6)]
     log['clean']=isolated
-    methods['clean']=min(isolated,key=lambda a:a['result']['loss'])['guarded']
+    methods['clean']=min(isolated[:2],key=lambda a:a['result']['loss'])['guarded']
+    methods['clean3']=min(isolated,key=lambda a:a['result']['loss'])['guarded']
+    # Separate ablations. Both re-use the measured interventions and the same parent.
+    for g,suffix in [('second',''),('third','3')]:
+        original=first['guarded'] if g=='second' else log['second']['guarded']
+        for phase in range(4):
+            branch=deepcopy(methods[g])
+            branch[phase]=original[phase]
+            methods['remove'+str(phase)+'g'+str(2 if not suffix else 3)]=branch
     return methods,log

@@ -40,7 +40,7 @@ def assess(rows,truth,interval=False):
         good,strict=improves(tables[name],tables[parent])
         summary[name]=dict(gain=int(good.sum()),strict=int(strict.sum()))
     for final in ('second','third'):
-        tests=['fixed','kernel','cut','frozen','restart','clean'] if final=='second'else ['fixed','kernel','cut3','frozen3','restart3','clean']
+        tests=['fixed','kernel','cut','frozen','restart','clean'] if final=='second'else ['fixed','kernel','cut3','frozen3','restart3','clean3']
         good=improves(tables['first'],tables['start'])[1]&improves(tables['second'],tables['first'])[1]
         if final=='third':good&=improves(tables['third'],tables['second'])[1]
         controls={}
@@ -55,6 +55,9 @@ def assess(rows,truth,interval=False):
                 if interval:
                     record['ci']=[paired(e.reshape(2,2,4,64),81351)for e in delta]
             controls[c]=record
-        summary[final].update(controls=controls,eligible=int(good.sum()))
+        summary[final].update(controls=controls,eligible=int(good.sum()),
+             bounds=bool(interval and all(np.all(np.array(controls[k]['ci'])[:,:,0]>0)for k in tests)),
+             stable=not any(sum(tables[k]['clipped'])for k in
+                  (('start','first','second')if final=='second'else ('start','first','second','third'))))
     return dict(summary=summary,tables=tables,
         truth_counts=np.isfinite(y[...,:6]).sum(-2).tolist(),truncated=y[...,6].sum(-1).tolist())
