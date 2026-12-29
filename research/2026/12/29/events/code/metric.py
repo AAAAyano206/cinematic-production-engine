@@ -16,7 +16,9 @@ def loss(p,y):
     scales=np.array([1.,320.,320.,10.,320.,100.])
     a=p[...,:6];b=y[...,:6]
     delta=abs(a-b)/scales
-    return np.where(np.isfinite(delta),delta,np.isfinite(a)!=np.isfinite(b)).astype(float)
+    z=np.where(np.isfinite(delta),delta,np.isfinite(a)!=np.isfinite(b)).astype(float)
+    z[...,5]+=abs(p[...,6]-y[...,6])
+    return z
 
 def encode(x):
     return np.where(np.isfinite(x),x,-1.).tolist()
@@ -32,4 +34,6 @@ def signature(pred,y):
     cost=peak+event
     columns=z.mean(0)
     return dict(loss=float(cost.mean()+.2*cost.max()),tail=float(cost.max()),
-        mean=columns.tolist(),miss=(np.isfinite(y[:,:6])!=np.isfinite(pred[:,:6])).sum(0).tolist())
+        mean=columns.tolist(),miss=np.r_[((~np.isfinite(pred[:,:6]))&np.isfinite(y[:,:6])).sum(0),
+                      (np.isfinite(pred[:,:6])&(~np.isfinite(y[:,:6]))).sum(0),
+                      (pred[:,6]!=y[:,6]).sum()].tolist())

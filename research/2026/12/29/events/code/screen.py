@@ -15,7 +15,7 @@ def run(tag):
                 metrics={name:evaluate(prog,q,truth)for name,prog in m.items()}
                 row=dict(task=task,seed=seed,metrics=metrics,
                     histories={k:dict(accepted=[a['phase']for a in v['actions']if a['accepted']],
-                        validation=v['result'],slot=v['slot'],focus=v['focus'])for k,v in log.items()})
+                        validation=v['result'],slot=v['slot'],focus=v['focus'])for k,v in log.items() if k!='clean'})
                 print(task,seed,[(k,round(v['loss'],5),v['bad'])for k,v in metrics.items()],flush=True)
                 out.append(row)
     write(OUT/(tag+'.json'),dict(rows=out,seconds=time.monotonic()-start))

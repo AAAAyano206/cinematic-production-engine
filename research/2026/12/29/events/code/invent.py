@@ -166,6 +166,32 @@ def metrics_target(score):
     a,b,c,d,e,f=score['mean']
     return [a/100+b,c+d,e+f,e+f]
 
+def reaction(data):
+    # Induce a sparse balance between measured force and acceleration.
+    # Discover the unforced component and use the coupled form only when supported.
+    X,y=data
+    if len(y)<30 or y[:,1].std()<1e-6:return None
+    f=y[:,1]
+    target=y[:,0]
+    err0=np.std(target)+1.e-9
+    for terms in ([0],[0,1],[0,2],[0,1,2],[0,1,2,6],[0,1,2,3,4,5,6]):
+        M=np.column_stack([X[:,terms],f])
+        w=np.linalg.lstsq(M,target,rcond=None)[0]
+        if w[-1]<0 and np.std(target-M@w)<.005*err0:
+            return terms,w.tolist()
+    return None
+
+def attach(m,link):
+    if link is None:return m
+    terms,w=link
+    z=deepcopy(m)
+    z['reaction']=w[-1]
+    for a in z['weights']:a[0]=0.
+    for j,c in zip(terms,w[:-1]):
+        if j in z['terms']:z['weights'][z['terms'].index(j)][0]=c
+        else:z['terms'].append(j);z['weights'].append([c,0.])
+    return z
+
 def research(x,s):
     # Fit on 36 complete trajectories. Twelve held-support traces audit open-loop rollouts.
     train=np.arange(48)%4!=3
@@ -174,6 +200,7 @@ def research(x,s):
     truth=readout({k:a[~train] for k,a in s.items()},4800)
     basic=list(range(7))
     base=[regress(d,basic,False)for d in data]
+    links=list(map(reaction,data))
     def cycle(parent,grammar,g,mode):
         old=evaluate(parent,xt,truth)
         feat=[features(d,m)for d,m in zip(data,parent)]
@@ -181,9 +208,9 @@ def research(x,s):
         for slot in range(6):
             candidate=[]
             for j,d in enumerate(data):
-                seed=basic if mode in ('cut','restart') else parent[j]['terms']
+                seed=basic if mode.startswith(('cut','restart')) else parent[j]['terms']
                 extra=propose(feat[j],grammar,slot,g)
-                candidate.append(regress(d,[*seed,*extra],bool(slot%2)))
+                candidate.append(attach(regress(d,[*seed,*extra],bool(slot%2)),links[j] if slot%3!=1 else None))
             result=evaluate(candidate,xt,truth)
             trials.append(dict(slot=slot,program=candidate,validation=result))
         best=min(trials,key=lambda a:a['validation']['loss'])
@@ -194,7 +221,7 @@ def research(x,s):
             test[j]=best['program'][j]
             v=evaluate(test,xt,truth)
             active=(v['loss']<current['loss'] and v['bad']==0 and
-                    np.all(np.array(v['miss'])<=current['miss']) and v['tail']<=current['tail']*1.01)
+                    np.all(np.array(v['miss'])<=current['miss']) and v['tail']<=min(current['tail'],old['tail']))
             actions.append(dict(phase=j,test=v,accepted=bool(active)))
             if active:accepted=test;current=v
         # Test the coupled counterfactual. It may bypass a sequence of harmful intermediates.
@@ -204,7 +231,7 @@ def research(x,s):
             val=intervention['validation']
             improves=(val['loss']<current['loss'] and val['bad']==0 and
                       (current['bad']>0 or (np.all(np.array(val['miss'])<=current['miss'])
-                      and val['tail']<=current['tail']*1.01)))
+                      and val['tail']<=min(current['tail'],old['tail']))))
             if improves:accepted=intervention['program'];current=val
         joint=current is not old_joint
         focus=int(np.argmax(metrics_target(current)))
@@ -221,4 +248,17 @@ def research(x,s):
         log[mode]=cycle(p,grammar,2,mode)
         methods[mode]=log[mode]['guarded']
     methods['raw']=log['second']['raw']
+    # A second recursive rewrite. Fork the same parent and matched trial count.
+    two=log['second']
+    for mode in ['third','cut3','frozen3','restart3']:
+        parent=base if mode=='restart3'else two['guarded']
+        grammar=INITIAL if mode in ('restart3','frozen3') else two['rewritten']
+        log[mode]=cycle(parent,grammar,3,mode)
+        methods[mode]=log[mode]['guarded']
+    methods['raw3']=log['third']['raw']
+    # Spend the same 3 x 6 budget without any inherited program or grammar.
+    # Each round starts afresh. Select by validation only; no feedback between rounds.
+    isolated=[cycle(base,INITIAL,g,'restart-clean') for g in (4,5,6)]
+    log['clean']=isolated
+    methods['clean']=min(isolated,key=lambda a:a['result']['loss'])['guarded']
     return methods,log

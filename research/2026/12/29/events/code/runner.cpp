@@ -38,6 +38,7 @@ extern "C" int integrate(int count, const double *x, const double *code,
    }
    if(!std::isfinite(acc+f))return -1;
    f=pos>0?std::max(0.,f):0;
+   acc+=code[6*(stage*500+499)+3]*f;
    if(std::abs(acc)>1e5 || f>1e6)clipped=true;
    acc=std::clamp(acc,-1e5,1e5);f=std::min(f,1e6);
    previous=f;J+=dt*f;

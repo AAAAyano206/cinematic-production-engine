@@ -308,6 +308,12 @@
         "local": "research/2026/12/29/events",
         "summary": "识别零响应边界并测试联合替换，开发限幅消失但仍误拒更新",
         "release": false
+      },
+      "生成规则": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+        "local": "research/2026/12/29/events",
+        "summary": "支持数据识别力学系数，三代递归改写出现外推失稳，保留失败",
+        "release": false
       }
     }
   }
