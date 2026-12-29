@@ -154,6 +154,12 @@
         "local": "research/2026/12/29/discovery",
         "summary": "同亲代 5 臂复试，切断结构继承后产生完全相同的部署程序。保留否决及新承诺。",
         "release": false
+      },
+      "配对改写": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-discovery",
+        "local": "research/2026/12/29/discovery",
+        "summary": "同亲代否决与基于反事实收益的重组已实跑。碰撞均值下降伴随顶框和极端误差退步，保留旧方法。",
+        "release": false
       }
     }
   }
