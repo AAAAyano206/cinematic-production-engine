@@ -234,6 +234,12 @@
         "local": "research/2026/12/29/sensing",
         "summary": "核验布尔选择器的能力上限，七系统连续校正新题封存",
         "release": false
+      },
+      "连续校正锁定": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-sensing",
+        "local": "research/2026/12/29/sensing",
+        "summary": "锁定七个仿真系统的诊断预测及逐题研究提案，未打开评价真值",
+        "release": false
       }
     }
   }
