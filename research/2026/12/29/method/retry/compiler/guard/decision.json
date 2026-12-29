@@ -1,0 +1,94 @@
+{
+  "results": [
+    {
+      "base": {
+        "first": [],
+        "second": [
+          "mean"
+        ],
+        "controls": [
+          "reset",
+          "no-recipe"
+        ],
+        "passed": false
+      },
+      "clock": {
+        "first": [],
+        "second": [
+          "mean"
+        ],
+        "controls": [
+          "reset",
+          "no-recipe"
+        ],
+        "passed": false
+      },
+      "material": {
+        "first": [],
+        "second": [
+          "mean"
+        ],
+        "controls": [
+          "no-recipe"
+        ],
+        "passed": false
+      },
+      "both": {
+        "first": [],
+        "second": [
+          "mean"
+        ],
+        "controls": [
+          "no-recipe"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "base": {
+        "first": [],
+        "second": [
+          "mean"
+        ],
+        "controls": [
+          "reset",
+          "no-recipe"
+        ],
+        "passed": false
+      },
+      "clock": {
+        "first": [],
+        "second": [],
+        "controls": [],
+        "passed": true
+      },
+      "material": {
+        "first": [],
+        "second": [
+          "mean"
+        ],
+        "controls": [
+          "reset",
+          "no-recipe"
+        ],
+        "passed": false
+      },
+      "both": {
+        "first": [],
+        "second": [
+          "mean"
+        ],
+        "controls": [
+          "reset",
+          "no-recipe"
+        ],
+        "passed": false
+      }
+    }
+  ],
+  "cells_passed": 1,
+  "calls": 3653,
+  "eligible_for_review": false,
+  "production": false,
+  "action": "reject_and_keep_predecessor"
+}

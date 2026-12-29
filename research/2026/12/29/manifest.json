@@ -115,6 +115,12 @@
       "local": "research/2026/12/29/method",
       "summary": "自动生成条件分支后，外推均值改善但常规材料退步。禁用域继承只改变 13 题。开发未通过，第三次盲测未开启。",
       "release": false
+    },
+    "构造器改写": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-method",
+      "local": "research/2026/12/29/method",
+      "summary": "新工况第一代 8/8 达标，第二代仅 1/8。退回亲代，保留固定回归与同亲代切断对照。尚未通过 L4。",
+      "release": false
     }
   }
 }
