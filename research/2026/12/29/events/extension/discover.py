@@ -10,6 +10,10 @@ def solve(d,terms):
     if len(X)<20:return regress(d,[0],False)
     # Learn unconstrained front reaction on the active set, then rectify at rollout.
     # Seek a separate applied load plus a multiple of the measured reaction.
+    trigger=boundary(X,y)
+    if trigger:
+        terms=[t if type(t)==tuple and t[0]==1 and t[1]==trigger
+               else node(1,trigger,t) for t in terms]
     terms=list(dict.fromkeys(terms))
     B=np.column_stack([compute(t,X)for t in terms])
     scale=np.maximum(1e-7,np.sqrt(np.mean(B**2,axis=0)))
@@ -104,9 +108,10 @@ def research(x,s):
     train=np.arange(48)%4!=3
     data=rows(x[train],{k:a[train]for k,a in s.items()})
     xt=x[~train];truth=readout({k:a[~train]for k,a in s.items()},4800)
-    # Fixed low-order start shared by every branch, including the clean restarts.
+    old,_=invent.research(x,s)
+    # Recover the exact same common ancestor under every counterfactual.
     basic=[0,1,2,3,4,5,6,times(1,3),times(2,4)]
-    base=[solve(d,basic)for d in data]
+    base=old['first']
     cache={}
     def value(p):
         key=digest(p)
@@ -117,6 +122,34 @@ def research(x,s):
             (b['bad'] or (a['tail']<=b['tail'] and np.all(np.array(a['miss'])<=b['miss'])
             and np.all(np.array(a['mean'])<=np.array(b['mean'])+1.e-10))))
     empty=[[] for _ in data]
+    def induce_editor(trials,old):
+        # Credit improvements by event. Learn which other stage to borrow a
+        # compositional rule from across the current population, not an ID.
+        start=np.array(old['mean'])
+        gain=start-np.array([r['score']['mean'] for r in trials])
+        gain/=np.maximum(start,1.e-9)
+        editor=[]
+        for target,fields in enumerate(((0,1),(2,3),(4,5),(4,5))):
+            votes=gain[:,fields].min(axis=1)
+            leaders=np.argsort(-votes)
+            program=[]
+            for idx in leaders:
+                if trials[idx]['score']['bad']:continue
+                genes=trials[idx]['script'][target]
+                if not genes:continue
+                new=deepcopy(genes[0])
+                for other in genes[1:]:
+                    if other['axis']==new['axis']:continue
+                    # Residual search writes a cross-variable proposal rule.
+                    if len(repr(new['mod']))<55:
+                        new['mod']=times(new['mod'],other['axis'])
+                    new['script']=(new['script'][::2]+other['script'][1::2])[:8]
+                    break
+                new.update(origin=int(idx),credit=float(votes[idx]))
+                program.append(new)
+                if len(program)==3:break
+            editor.append(program)
+        return editor
     def cycle(parent,commands,epoch,mode):
         old=value(parent)
         ranked=[induction(d,m,c,epoch)for d,m,c in zip(data,parent,commands)]
@@ -125,7 +158,7 @@ def research(x,s):
             proposal=[];scripts=[]
             for j,d in enumerate(data):
                 extra,script=compile_law(ranked[j],commands[j],slot,epoch)
-                seed=basic if mode.startswith('cut')else parent[j]['terms']
+                seed=list(dict.fromkeys(basic+(base if mode.startswith('cut') else parent)[j]['terms']))
                 proposal.append(solve(d,seed+extra))
                 scripts.append(script)
             trials.append(dict(slot=slot,program=proposal,script=scripts,score=value(proposal)))
@@ -141,7 +174,7 @@ def research(x,s):
             if safe(a['score'],current):
                 current=a['score'];chosen=a['program'];joint=a['slot']
         return dict(prior=old,mode=mode,editor=commands,trials=trials,ranked=[r[:7]for r in ranked],
-                    guarded=chosen,result=current,rewritten=best['script'],actions=log,
+                    guarded=chosen,result=current,rewritten=induce_editor(trials,old),actions=log,
                     joint=joint,raw=best['program'])
     log={'first':cycle(base,empty,1,'first')}
     methods=dict(start=base,first=log['first']['guarded'])
@@ -158,6 +191,5 @@ def research(x,s):
     log['clean']=[cycle(base,empty,g,'clean')for g in (4,5,6)]
     for end,k in [(2,'clean'),(3,'clean3')]:
         methods[k]=min(log['clean'][:end],key=lambda a:a['result']['loss'])['guarded']
-    old,_=invent.research(x,s)
     methods.update(old1=old['first'],old2=old['second'])
     return methods,log

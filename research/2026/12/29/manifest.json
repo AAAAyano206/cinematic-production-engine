@@ -337,6 +337,12 @@
       "local": "research/2026/12/29/events",
       "summary": "自动生成曲线细分规则，两个止挡批次的起点均全数限幅，退回修正",
       "release": false
+    },
+    "第二组封存": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-events",
+      "local": "research/2026/12/29/events",
+      "summary": "换用冻结首代共同起点与事件信用重写，开发通过8、2、0格，锁定第二组诊断",
+      "release": false
     }
   }
 }
