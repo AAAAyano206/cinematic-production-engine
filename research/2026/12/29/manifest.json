@@ -121,6 +121,12 @@
       "local": "research/2026/12/29/method",
       "summary": "新工况第一代 8/8 达标，第二代仅 1/8。退回亲代，保留固定回归与同亲代切断对照。尚未通过 L4。",
       "release": false
+    },
+    "自动改写复核": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-method",
+      "local": "research/2026/12/29/method",
+      "summary": "自动循环能够修改提案方法并回退，切断构造器继承后 512 道题的最终提案完全相同。L4 未过，第三次盲测未开启。",
+      "release": false
     }
   }
 }
