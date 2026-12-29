@@ -78,5 +78,13 @@
     "local": "research/2026/12/29/recursion",
     "result": "从训练误差生成修正项，写盘后由下一代加载。第三代因最差题恶化被拒，第四代退回第二代重开。清空系数后仅移植候选库，未见连续收益。",
     "release": false
+  },
+  "method": {
+    "开发1–2": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-method",
+      "local": "research/2026/12/29/method",
+      "summary": "第二代最差车损误差升至 1.041 mm，开发退回。盲题未启用，P1 不放行。",
+      "release": false
+    }
   }
 }
