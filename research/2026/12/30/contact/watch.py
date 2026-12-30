@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 d=Path(__file__).parent
 episodes=[
+('标识复测','retest','Near · Hazard · Focus · Stripe','上排三维输入，下排生成。左右只改混凝土墩的涂装。'),
 ('生成对照','neural','Full · Passive · Plain · Guided','下排同种子，只改变部件控制。检查首触、倒扣后轮组及滑移。'),
+('承力面','envelopes','Hull · Dense · Bound · Exact','比较原外壳、密度筛选和两种配准面承力。看末段俯仰与持续滑行。'),
 ('滑行回归','revision','Cushion · Brake32 · Carry · Plate','先看右上滑行退步，再看下排。右下只改板面响应。'),
 ('几何对照','geometry','Cushion · Skin30 · Fit33 · Brake32','前三条同轨迹，右下更换求解器。看翻滚后持续承重。')]
 pairs=json.loads((d/'pairs.json').read_text())
